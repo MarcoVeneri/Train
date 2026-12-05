@@ -30,7 +30,7 @@
       "dataDate": "2026-12-05",
       "source": "Programma · dati live non disponibili",
       "fetchError": "Expecting value: line 1 column 1 (char 0)",
-      "lastAttemptAt": "2026-12-05T19:30:33+01:00"
+      "lastAttemptAt": "2026-12-05T19:35:52+01:00"
     },
     "18774": {
       "number": "18774",
@@ -57,13 +57,13 @@
       "arrivalActual": "18:50",
       "platform": "1",
       "lastDetection": "FIRENZE CAMPO MARTE",
-      "sourceTimestamp": 1796495310000,
+      "sourceTimestamp": 1796495550000,
       "dataDate": "2026-12-05",
-      "verifiedAt": "2026-12-05T19:30:34+01:00",
+      "verifiedAt": "2026-12-05T19:35:53+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-05T19:30:34+01:00",
+  "generatedAt": "2026-12-05T19:35:53+01:00",
   "liveSuccessCount": 1,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
