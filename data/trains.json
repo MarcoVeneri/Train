@@ -30,7 +30,7 @@
       "dataDate": "2026-12-05",
       "source": "Programma · dati live non disponibili",
       "fetchError": "Expecting value: line 1 column 1 (char 0)",
-      "lastAttemptAt": "2026-12-05T18:59:22+01:00"
+      "lastAttemptAt": "2026-12-05T19:04:45+01:00"
     },
     "18774": {
       "number": "18774",
@@ -56,14 +56,14 @@
       "arrivalExpected": "18:50",
       "arrivalActual": "18:50",
       "platform": "1",
-      "lastDetection": "INCISA",
-      "sourceTimestamp": 1796493420000,
+      "lastDetection": "RIGNANO SULL'ARNO REGGELLO",
+      "sourceTimestamp": 1796493810000,
       "dataDate": "2026-12-05",
-      "verifiedAt": "2026-12-05T18:59:24+01:00",
+      "verifiedAt": "2026-12-05T19:04:47+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-05T18:59:24+01:00",
+  "generatedAt": "2026-12-05T19:04:47+01:00",
   "liveSuccessCount": 1,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
