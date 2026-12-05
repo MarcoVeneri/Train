@@ -30,7 +30,7 @@
       "dataDate": "2026-12-05",
       "source": "Programma · dati live non disponibili",
       "fetchError": "Expecting value: line 1 column 1 (char 0)",
-      "lastAttemptAt": "2026-12-05T18:26:59+01:00"
+      "lastAttemptAt": "2026-12-05T18:32:23+01:00"
     },
     "18774": {
       "number": "18774",
@@ -45,7 +45,7 @@
       "provisional": false,
       "delayMinutes": 1,
       "boardingDelayMinutes": 1,
-      "destinationDelayMinutes": 5,
+      "destinationDelayMinutes": 2,
       "departureScheduled": "18:08",
       "departureExpected": "18:09",
       "departureActual": "18:09",
@@ -53,17 +53,17 @@
       "boardingArrivalExpected": "18:09",
       "boardingArrivalActual": null,
       "arrivalScheduled": "18:48",
-      "arrivalExpected": "18:53",
+      "arrivalExpected": "18:50",
       "arrivalActual": null,
       "platform": "1",
-      "lastDetection": "PONTICINO",
-      "sourceTimestamp": 1796491410000,
+      "lastDetection": "BUCINE",
+      "sourceTimestamp": 1796491920000,
       "dataDate": "2026-12-05",
-      "verifiedAt": "2026-12-05T18:27:01+01:00",
+      "verifiedAt": "2026-12-05T18:32:25+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-05T18:27:01+01:00",
+  "generatedAt": "2026-12-05T18:32:25+01:00",
   "liveSuccessCount": 1,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
