@@ -30,7 +30,7 @@
       "dataDate": "2026-12-05",
       "source": "Programma · dati live non disponibili",
       "fetchError": "Expecting value: line 1 column 1 (char 0)",
-      "lastAttemptAt": "2026-12-05T16:55:10+01:00"
+      "lastAttemptAt": "2026-12-05T17:00:34+01:00"
     },
     "18774": {
       "number": "18774",
@@ -55,15 +55,15 @@
       "arrivalScheduled": "18:48",
       "arrivalExpected": "18:48",
       "arrivalActual": null,
-      "platform": "5",
+      "platform": "1",
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-05",
-      "verifiedAt": "2026-12-05T16:55:12+01:00",
+      "verifiedAt": "2026-12-05T17:00:36+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-05T16:55:12+01:00",
+  "generatedAt": "2026-12-05T17:00:36+01:00",
   "liveSuccessCount": 1,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
