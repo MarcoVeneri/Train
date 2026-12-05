@@ -30,7 +30,7 @@
       "dataDate": "2026-12-05",
       "source": "Programma · dati live non disponibili",
       "fetchError": "Expecting value: line 1 column 1 (char 0)",
-      "lastAttemptAt": "2026-12-05T18:48:34+01:00"
+      "lastAttemptAt": "2026-12-05T18:53:58+01:00"
     },
     "18774": {
       "number": "18774",
@@ -45,7 +45,7 @@
       "provisional": false,
       "delayMinutes": 1,
       "boardingDelayMinutes": 1,
-      "destinationDelayMinutes": 3,
+      "destinationDelayMinutes": 2,
       "departureScheduled": "18:08",
       "departureExpected": "18:09",
       "departureActual": "18:09",
@@ -53,17 +53,17 @@
       "boardingArrivalExpected": "18:09",
       "boardingArrivalActual": null,
       "arrivalScheduled": "18:48",
-      "arrivalExpected": "18:51",
-      "arrivalActual": null,
+      "arrivalExpected": "18:50",
+      "arrivalActual": "18:50",
       "platform": "1",
-      "lastDetection": "S.GIOVANNI VALDARNO",
-      "sourceTimestamp": 1796492730000,
+      "lastDetection": "SEGNALE DI CONFINE FIGLINE (PARI)",
+      "sourceTimestamp": 1796493150000,
       "dataDate": "2026-12-05",
-      "verifiedAt": "2026-12-05T18:48:36+01:00",
+      "verifiedAt": "2026-12-05T18:54:00+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-05T18:48:36+01:00",
+  "generatedAt": "2026-12-05T18:54:00+01:00",
   "liveSuccessCount": 1,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
