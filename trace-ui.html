@@ -84,7 +84,7 @@ h1{font-size:13px;font-weight:650;margin:5px 0;letter-spacing:0;color:#d4e1f1}
 <script>
 (function(){
   try{
-    const UI_BUILD="55";
+    const UI_BUILD="56";
     const u=new URL(location.href);
     if(u.searchParams.get("build")!==UI_BUILD){
       u.searchParams.set("build",UI_BUILD);
@@ -195,13 +195,13 @@ function resetForNewDay(){
  ui.outDeparture.textContent=replacement?"06:55":"07:00";
  ui.backDeparture.textContent="18:08";
 
- ui.outStatus.textContent="IN ORARIO"; statusClass(ui.outStatus,"ok");
- ui.backStatus.textContent="IN ORARIO"; statusClass(ui.backStatus,"ok");
+ ui.outStatus.textContent="PROGRAMMATO"; statusClass(ui.outStatus,"neutral");
+ ui.backStatus.textContent="PROGRAMMATO"; statusClass(ui.backStatus,"neutral");
 
- ui.outPunctuality.textContent="A FIGLINE · IN ORARIO";
- ui.outPunctuality.className="punctuality ok";
- ui.backPunctuality.textContent="AD AREZZO · IN ORARIO";
- ui.backPunctuality.className="punctuality ok";
+ ui.outPunctuality.textContent="A FIGLINE · ORARIO PREVISTO";
+ ui.outPunctuality.className="punctuality neutral";
+ ui.backPunctuality.textContent="AD AREZZO · ORARIO PREVISTO";
+ ui.backPunctuality.className="punctuality neutral";
 
  ui.outBoardTime.textContent=replacement?"06:55":"07:00";
  ui.outDestTime.textContent=replacement?"07:31":"07:36";
@@ -209,8 +209,8 @@ function resetForNewDay(){
  ui.backDestTime.textContent="18:48";
 
  for(const el of [ui.outBoardDelta,ui.outDestDelta,ui.backBoardDelta,ui.backDestDelta]){
-   el.textContent="in orario";
-   el.className="timing-delta ok";
+   el.textContent="da confermare";
+   el.className="timing-delta";
  }
  ui.outLive.textContent="Controllo automatico prima della partenza";
  ui.backLive.textContent="Controllo automatico prima della partenza";
@@ -236,10 +236,10 @@ function renderTrain(key,d){
  if(d?.departureScheduled)dep.textContent=d.departureScheduled;
  const staleSource=d?.liveAvailable===false || (d?.dataDate && d.dataDate!==todayRome());
  const departed=Boolean(d?.departureActual || d?.started===true || d?.status==="DEPARTED");
- if(staleSource && !departed){
-   st.textContent="DATI NON LIVE";statusClass(st,"delay");
+ if((staleSource || d?.provisional === true) && !departed){
+   st.textContent="ORARIO PROGRAMMATO";statusClass(st,"neutral");
    const stationLabel=key==="out"?"A FIGLINE":"AD AREZZO";
-   punct.textContent=`${stationLabel} · VERIFICA NON DISPONIBILE`;
+   punct.textContent=`${stationLabel} · ORARIO PREVISTO`;
    punct.className="punctuality neutral";
    const boardTimeEl=key==="out"?ui.outBoardTime:ui.backBoardTime;
    const boardDeltaEl=key==="out"?ui.outBoardDelta:ui.backBoardDelta;
@@ -247,9 +247,9 @@ function renderTrain(key,d){
    const destDeltaEl=key==="out"?ui.outDestDelta:ui.backDestDelta;
    boardTimeEl.textContent=d?.boardingArrivalScheduled||d?.departureScheduled||"--:--";
    destTimeEl.textContent=d?.arrivalScheduled||"--:--";
-   boardDeltaEl.textContent="non verificato";boardDeltaEl.className="timing-delta";
-   destDeltaEl.textContent="non verificato";destDeltaEl.className="timing-delta";
-   live.textContent="Controllo live non riuscito · nuovo tentativo automatico";
+   boardDeltaEl.textContent="da confermare";boardDeltaEl.className="timing-delta";
+   destDeltaEl.textContent="da confermare";destDeltaEl.className="timing-delta";
+   live.textContent="Orario programmato · ritardo e transito non ancora confermati";
    return;
  }
  let cls="neutral",txt="IN ORARIO";
@@ -341,7 +341,13 @@ async function loadTrains(){
    return data;
  }
 
- renderTrain("out",data?.trains?.["4099"]);renderTrain("back",data?.trains?.["18774"]);
+ let out=data?.trains?.["4099"];
+ // RFI timetable confirms the substitute through 6 December; do not
+ // overwrite any actual verified train result with a timetable estimate.
+ if(todayRome()==="2026-12-06" && out?.provisional && out?.liveAvailable===false && String(out.number)==="4099"){
+   out={...out,number:"34221",departureScheduled:"06:55",boardingArrivalScheduled:"06:54",arrivalScheduled:"07:31"};
+ }
+ renderTrain("out",out);renderTrain("back",data?.trains?.["18774"]);
  const age=dataAgeMinutes(data?.generatedAt);
  const hardSourceFailed=Object.values(data?.trains||{}).some(x=>x?.liveAvailable===false || (x?.dataDate && x.dataDate!==todayRome()));
  const provisional=Object.values(data?.trains||{}).some(x=>x?.provisional===true);
@@ -349,13 +355,13 @@ async function loadTrains(){
  const hm=Number(nowParts.hour)*60+Number(nowParts.minute);
  const activeWindow=(hm>=360&&hm<=570)||(hm>=1020&&hm<=1260);
  if(hardSourceFailed){
-   ui.notice.textContent="Dati live momentaneamente non disponibili.";
+   ui.notice.textContent="Alcuni orari sono programmati, in attesa di conferma della circolazione.";
    ui.notice.classList.add("show");
  }else if(age>25 && activeWindow && !provisional){
    ui.notice.textContent=`Ultimo controllo ferroviario ${Math.round(age)} minuti fa.`;
    ui.notice.classList.add("show");
    for(const el of [ui.outStatus,ui.backStatus]){
-     if(el.textContent==="IN ORARIO"){el.textContent="DATI NON LIVE";statusClass(el,"delay")}
+     if(el.textContent==="IN ORARIO"){el.textContent="ULTIMO DATO";statusClass(el,"neutral")}
    }
  }else{ui.notice.classList.remove("show")}
  return data;
@@ -363,7 +369,7 @@ async function loadTrains(){
 async function refreshAll(){
  ui.refresh.disabled=true;ui.refresh.textContent="…";let trainOk=false;
  try{await loadTrains();trainOk=true}catch(e){
-  ui.notice.textContent="Dati live dei treni momentaneamente non disponibili. Gli orari programmati restano visibili.";
+  ui.notice.textContent="Aggiornamento ferroviario non riuscito. Sono visibili gli orari programmati.";
   ui.notice.classList.add("show");
  }
  await loadWeather();

@@ -236,7 +236,7 @@ def train_data(number, from_name, to_name):
     # response for the requested train and both requested stops.
     candidates = []
     errors = []
-    if str(number) == "4099":
+    if str(number) in ("4099", "34221"):
         midnight = datetime.now(ROME).replace(hour=0, minute=0, second=0, microsecond=0)
         candidates.append(("S06421", str(int(midnight.timestamp() * 1000))))
     detail = None
@@ -250,11 +250,17 @@ def train_data(number, from_name, to_name):
                     raise ValueError("Risposta non valida")
                 if str(value.get("numeroTreno")) != str(number):
                     raise ValueError("Numero treno non corrispondente")
-                day = str(value.get("dataPartenzaTrenoAsDate") or value.get("dataPartenza") or "")[:10]
+                # The API's documented service date is a numeric epoch at midnight.
+                # Prefer it to display strings, which may have a different format.
+                stamp = value.get("dataPartenzaTreno") or value.get("millisDataPartenza")
+                if stamp:
+                    day = datetime.fromtimestamp(int(stamp) / 1000, ROME).strftime("%Y-%m-%d")
+                else:
+                    day = str(value.get("dataPartenzaTrenoAsDate") or value.get("dataPartenza") or "")[:10]
+                    if not day:
+                        day = datetime.fromtimestamp(int(millis) / 1000, ROME).strftime("%Y-%m-%d")
                 if day != today_iso:
-                    stamp = value.get("dataPartenzaTreno") or value.get("millisDataPartenza")
-                    if day or not stamp or datetime.fromtimestamp(int(stamp) / 1000, ROME).strftime("%Y-%m-%d") != today_iso:
-                        raise ValueError("Data corsa non corrispondente")
+                    raise ValueError("Data corsa non corrispondente")
                 stops = value.get("fermate") or []
                 if not find_stop(stops, from_name) or not find_stop(stops, to_name):
                     raise ValueError("Fermate richieste non presenti")
