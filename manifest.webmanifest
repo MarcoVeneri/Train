@@ -1,7 +1,7 @@
 {
   "name": "Train · Figline Arezzo",
   "short_name": "Treni",
-  "start_url": "./treno-v4.html?build=57",
+  "start_url": "./treno-v4.html?build=58",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",

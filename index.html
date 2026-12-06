@@ -82,12 +82,42 @@ h1{font-size:13px;font-weight:650;margin:5px 0;letter-spacing:0;color:#d4e1f1}
 
 /* Hide the scooter panel without altering train or weather logic. */
 .scooter{display:none!important}
+
+/* Trace UI 2.0 — clearer separation of the two trips in light mode. */
+@media(prefers-color-scheme:light){
+ :root{--bg:#e6edf5;--border:#b8c8d9;--rail:#9db4cd;--muted:#41556c}
+ .content{padding-top:20px}
+ .cards{gap:20px}
+ .train-card{--trip-header:#183b64;--trip-accent:#245a92;--trip-tint:#edf4fc;--trip-line:#a9bfd7;padding:15px 15px 12px;border:1.5px solid var(--trip-line);border-radius:14px;box-shadow:0 3px 9px #213b5810;overflow:hidden}
+ .train-card.return-trip{--trip-header:#31506d;--trip-accent:#31506d;--trip-tint:#eef3f8;--trip-line:#adbed0}
+ .train-card .card-head{margin:-15px -15px 0;padding:12px 15px;background:var(--trip-header);color:#fff;min-height:44px}
+ .train-card .trip-pill{padding:0;background:transparent;color:#fff;font-size:13px;font-weight:800;letter-spacing:.065em;gap:8px}
+ .train-card .trip-pill .dot{width:7px;height:7px}
+ .train-card .brand{color:#e0eaf6;font-size:10px}
+ .route-line{margin:14px 0 11px;font-size:17px}
+ .train-summary{padding-bottom:11px;border-bottom:1px solid #d5e0ec}
+ .punctuality{margin-top:11px;padding:8px 10px}
+ .timing-split{margin:13px 0 10px;padding:4px 12px 4px 29px;background:var(--trip-tint);border:1px solid #d7e3ef;border-radius:9px}
+ .timing-split:before{left:13px;top:24px;bottom:24px;background:var(--trip-line)}
+ .timing-cell{padding:12px 0}
+ .timing-cell:before{left:-21px;top:22px;border-color:var(--trip-accent);background:var(--panel)}
+ .timing-cell:last-child:before{background:var(--trip-accent)}
+ .timing-cell+.timing-cell{border-top-color:#cddbea}
+ .timing-time{font-size:30px}
+ .live-note{padding:3px 1px 5px}
+ .divider{margin:8px 0 6px;background:#d5e0ec}
+ .weather-strip{border-radius:7px;background:#f3f6fa;padding:4px 0}
+ .weather-item+.weather-item{border-color:#d5e0ec}
+ @media(min-width:700px){.cards{gap:20px}.train-card{padding:17px}.train-card .card-head{margin:-17px -17px 0;padding:13px 17px}}
+ @media(max-width:350px){.train-card{padding:11px}.train-card .card-head{margin:-11px -11px 0;padding:12px 11px}.timing-time{font-size:26px}}
+}
+
 </style>
 
 <script>
 (function(){
   try{
-    const UI_BUILD="57";
+    const UI_BUILD="58";
     const u=new URL(location.href);
     if(u.searchParams.get("build")!==UI_BUILD){
       u.searchParams.set("build",UI_BUILD);
@@ -127,7 +157,7 @@ h1{font-size:13px;font-weight:650;margin:5px 0;letter-spacing:0;color:#d4e1f1}
   <div class="content"><h2 class="boardTitle">I tuoi treni</h2><p class="boardCaption">Orari, ritardi e arrivi previsti</p><div id="notice" class="notice"></div>
 
   <section class="cards">
-    <article class="train-card glass">
+    <article class="train-card glass outbound-trip">
       <div class="card-head"><span class="trip-pill out"><span class="dot"></span>ANDATA</span><span class="brand">TRENITALIA</span></div>
       <div class="route-line">Figline Valdarno → Arezzo <span style="opacity:.62">· prosegue Roma Tiburtina</span></div>
       <div class="train-summary"><div class="train-number"><span class="train-glyph">🚆</span><span id="outTrainNumber">4099</span></div><div class="main-row"><div id="outDeparture" class="departure">07:00</div><div id="outStatus" class="status-pill neutral">PROGRAMMATO</div></div></div>
@@ -143,7 +173,7 @@ h1{font-size:13px;font-weight:650;margin:5px 0;letter-spacing:0;color:#d4e1f1}
       </div>
     </article>
 
-    <article class="train-card glass">
+    <article class="train-card glass return-trip">
       <div class="card-head"><span class="trip-pill back"><span class="dot"></span>RITORNO</span><span class="brand">TRENITALIA</span></div>
       <div class="route-line">Arezzo → Figline Valdarno</div>
       <div class="train-summary"><div class="train-number"><span class="train-glyph">🚆</span><span id="backTrainNumber">18774</span></div><div class="main-row"><div id="backDeparture" class="departure">18:08</div><div id="backStatus" class="status-pill neutral">PROGRAMMATO</div></div></div>
