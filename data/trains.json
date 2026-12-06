@@ -29,8 +29,8 @@
       "sourceTimestamp": null,
       "dataDate": "2026-12-06",
       "source": "Programma · dati live non disponibili",
-      "fetchError": "Expecting value: line 1 column 1 (char 0)",
-      "lastAttemptAt": "2026-12-06T08:26:19+01:00"
+      "fetchError": "Treno 4099: nessun dato odierno verificato. S06421 https://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno: risposta vuota; risposta vuota; risposta vuota | S06421 https://www.viaggiatreno.it/viaggiatrenonew/resteasy/viaggiatreno: Expecting value: line 1 column 1 (char 0) | S06421 http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno: risposta vuota; risposta vuota; risposta vuota | S06421 http://www.viaggiatreno.it/viaggiatrenonew/resteasy/viaggiatreno: Expecting value: line 1 column 1 (char 0) | Nessun JSON valido per /cercaNumeroTreno/4099: https://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno: risposta vuota; risposta vuota; risposta vuota | https://www.viaggiatreno.it/viaggiatrenonew/resteasy/viaggiatreno: Expecting value: line 1 column 1 (char 0) | http://www.viaggiatreno.it/infomobilita/resteasy/viaggiatreno: risposta vuota; risposta vuota; risposta vuota | http://www.viaggiatreno.it/viaggiatrenonew/resteasy/viaggiatreno: Expecting value: line 1 column 1 (char 0)",
+      "lastAttemptAt": "2026-12-06T08:32:07+01:00"
     },
     "18774": {
       "number": "18774",
@@ -59,11 +59,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-06",
-      "verifiedAt": "2026-12-06T08:26:20+01:00",
+      "verifiedAt": "2026-12-06T08:32:08+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-06T08:26:20+01:00",
+  "generatedAt": "2026-12-06T08:32:08+01:00",
   "liveSuccessCount": 1,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
