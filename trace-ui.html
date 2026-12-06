@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#132b4c" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142b49" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Treni Figline">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>Train</title>
+  <style>
+
+/* TRACE UI 2.0 — Train / journey board */
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:#fff;--text:#17243a;--muted:#52647a;--border:#dce4ed;--blue:#1559bc;--tint:#eaf2ff;--green:#107947;--greenbg:#e6f4eb;--red:#b92e40;--redbg:#fdecef;--orange:#965405;--orangebg:#fff0d6;--rail:#cbd8e8;--head:#132b4c}
+@media(prefers-color-scheme:dark){:root{--bg:#101824;--panel:#1a2636;--text:#edf3fb;--muted:#a9b9cd;--border:#344256;--blue:#8ab7ff;--tint:#253b58;--green:#7bd8a5;--greenbg:#204537;--red:#ff9ba5;--redbg:#472936;--orange:#ffd18b;--orangebg:#47381e;--rail:#40536d;--head:#142b49}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.app{width:min(100%,850px);margin:auto;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+.hero{background:var(--head);color:#fff;padding:max(15px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) 17px max(17px,env(safe-area-inset-left))}
+.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.headerBrand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:800;letter-spacing:-.045em}.brandmark{width:29px;height:29px;display:grid;place-items:center;background:#fff;color:var(--head);border-radius:8px}.brandmark svg{width:19px;height:19px}
+.buildMark{font-size:9px;letter-spacing:.08em;font-weight:750;color:#c1d5ef;margin:5px 0 12px}
+.route-mini{font-size:14px;font-weight:700;color:#fff;line-height:1.35}
+h1{font-size:13px;font-weight:650;margin:5px 0;letter-spacing:0;color:#d4e1f1}
+.refresh-meta{font-size:11px;color:#c1d5ef;line-height:1.45;overflow-wrap:anywhere}
+.circle{width:44px;height:44px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:10px;font-size:23px;display:grid;place-items:center}
+.content{padding:18px max(15px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left))}
+.boardTitle{font-size:22px;font-weight:790;letter-spacing:-.035em;margin:0 0 4px}.boardCaption{font-size:12px;color:var(--muted);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.glass{background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.train-card{padding:14px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.trip-pill{display:inline-flex;align-items:center;gap:6px;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:800;letter-spacing:.035em}
+.trip-pill.out{background:var(--greenbg);color:var(--green)}.trip-pill.back{background:var(--tint);color:var(--blue)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.brand{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.08em}
+.route-line{font-size:16px;font-weight:790;line-height:1.3;letter-spacing:-.025em;margin:12px 0 8px}
+.route-line span{display:block;font-size:11px;color:var(--muted);font-weight:550;opacity:1!important;letter-spacing:0}
+.train-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.train-number{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.train-glyph{font-size:17px}
+.main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
+.departure{font-size:21px;font-weight:780;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.departure:before{content:"PROGR. ";font-size:9px;color:var(--muted);font-weight:650;letter-spacing:0}
+.status-pill{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:6px 8px;font-size:11px;line-height:1.25;font-weight:800;white-space:normal;text-align:center}
+.status-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.status-pill.ok{background:var(--greenbg);color:var(--green)}.status-pill.delay{background:var(--orangebg);color:var(--orange)}.status-pill.bad{background:var(--redbg);color:var(--red)}.status-pill.neutral{background:var(--tint);color:var(--muted)}
+.punctuality{font-size:11px;font-weight:750;line-height:1.35;margin:11px 0 0;padding:7px 9px;border-radius:6px;background:var(--tint);color:var(--muted)}
+.punctuality.ok{background:var(--greenbg);color:var(--green)}.punctuality.late,.punctuality.bad{background:var(--redbg);color:var(--red)}.punctuality.early{background:var(--tint);color:var(--blue)}
+.timing-split{position:relative;margin:14px 0 10px;padding-left:23px}
+.timing-split:before{content:"";position:absolute;left:5px;top:21px;bottom:22px;width:2px;background:var(--rail)}
+.timing-cell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:9px;row-gap:2px;padding:9px 0;min-width:0}
+.timing-cell:before{content:"";position:absolute;left:-23px;top:20px;width:9px;height:9px;border-radius:50%;border:2px solid var(--blue);background:var(--panel)}
+.timing-cell:last-child:before{background:var(--blue)}
+.timing-cell+.timing-cell{border-top:1px solid var(--border)}
+.timing-label{font-size:13px;font-weight:740;line-height:1.3;grid-column:1;grid-row:1}
+.timing-time{font-size:29px;font-weight:820;line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;grid-column:2;grid-row:1/3;text-align:right}
+.timing-delta{font-size:11px;font-weight:680;line-height:1.4;color:var(--muted);grid-column:1}
+.timing-delta.ok{color:var(--green)}.timing-delta.late{color:var(--red)}.timing-delta.early{color:var(--blue)}
+.live-note{font-size:11px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.divider{height:1px;background:var(--border);margin:12px 0 9px}
+.weather-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.weather-item{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 2px;min-width:0}
+.weather-item+.weather-item{border-left:1px solid var(--border)}
+.weather-city{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.weather-ico{font-size:21px;line-height:1}.weather-temp{font-size:15px;font-weight:750;white-space:nowrap}
+.scooter{display:flex;align-items:center;gap:11px;padding:12px}.scooter-icon{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:var(--tint);font-size:22px}
+.scooter-copy{flex:1;min-width:0}.scooter-title{font-size:14px;font-weight:800}.scooter-sub{font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px}
+.notice{display:none;background:var(--orangebg);color:var(--orange);font-size:12px;line-height:1.45;padding:11px;border-radius:8px;margin:0 0 13px}.notice.show{display:block}
+.footer{font-size:11px;color:var(--muted);text-align:center;margin:15px 0 0;line-height:1.5}
+@media(min-width:700px){.hero{border-radius:0 0 14px 14px;padding:23px}.content{padding:25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.scooter{grid-column:1/-1}.train-card{padding:17px}}
+@media(max-width:350px){.content{padding-left:10px;padding-right:10px}.train-card{padding:11px}.train-number{font-size:16px}.departure{font-size:18px}.status-pill{font-size:10px}.timing-time{font-size:26px}.weather-item{gap:4px}.weather-ico{font-size:18px}}
+</style>
+
+<script>
+(function(){
+  try{
+    const UI_BUILD="55";
+    const u=new URL(location.href);
+    if(u.searchParams.get("build")!==UI_BUILD){
+      u.searchParams.set("build",UI_BUILD);
+      location.replace(u.toString());
+      return;
+    }
+  }catch(e){}
+
+  try{
+    if("serviceWorker" in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        return Promise.all(rs.map(function(r){return r.unregister();}));
+      }).catch(function(){});
+    }
+    if("caches" in window){
+      caches.keys().then(function(keys){
+        return Promise.all(keys.map(function(k){return caches.delete(k);}));
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<main class="app">
+  <section class="hero">
+    <div class="topline">
+      <div>
+        <div class="headerBrand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M8 18l-3 3m11-3 3 3"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></svg></span>Train</div><div class="buildMark">TRACE UI 2.0</div><div class="route-mini">Figline Valdarno ↔ Arezzo</div>
+        <h1 id="greeting">Buongiorno</h1>
+        <div id="refreshMeta" class="refresh-meta">Caricamento dati…</div>
+      </div>
+      <div class="actions"><button id="refreshBtn" class="circle" type="button" aria-label="Aggiorna">↻</button></div>
+    </div>
+  </section>
+
+  <div class="content"><h2 class="boardTitle">I tuoi treni</h2><p class="boardCaption">Orari, ritardi e arrivi previsti</p><div id="notice" class="notice"></div>
+
+  <section class="cards">
+    <article class="train-card glass">
+      <div class="card-head"><span class="trip-pill out"><span class="dot"></span>ANDATA</span><span class="brand">TRENITALIA</span></div>
+      <div class="route-line">Figline Valdarno → Arezzo <span style="opacity:.62">· prosegue Roma Tiburtina</span></div>
+      <div class="train-summary"><div class="train-number"><span class="train-glyph">🚆</span><span id="outTrainNumber">4099</span></div><div class="main-row"><div id="outDeparture" class="departure">07:00</div><div id="outStatus" class="status-pill neutral">PROGRAMMATO</div></div></div>
+      <div id="outPunctuality" class="punctuality ok">A FIGLINE · IN ORARIO</div><div id="outInfo" class="timing-split">
+        <div class="timing-cell"><div class="timing-label">Arrivo a Figline</div><div id="outBoardTime" class="timing-time">07:00</div><div id="outBoardDelta" class="timing-delta ok">in orario</div></div>
+        <div class="timing-cell"><div class="timing-label">Arrivo ad Arezzo</div><div id="outDestTime" class="timing-time">07:36</div><div id="outDestDelta" class="timing-delta ok">in orario</div></div>
+      </div>
+      <div id="outLive" class="live-note">Dati live in caricamento…</div>
+      <div class="divider"></div>
+      <div class="weather-strip">
+        <div class="weather-item"><span class="weather-city">Figline</span><span id="fmI" class="weather-ico">—</span><span id="fmT" class="weather-temp">--°</span></div>
+        <div class="weather-item"><span class="weather-city">Arezzo</span><span id="amI" class="weather-ico">—</span><span id="amT" class="weather-temp">--°</span></div>
+      </div>
+    </article>
+
+    <article class="train-card glass">
+      <div class="card-head"><span class="trip-pill back"><span class="dot"></span>RITORNO</span><span class="brand">TRENITALIA</span></div>
+      <div class="route-line">Arezzo → Figline Valdarno</div>
+      <div class="train-summary"><div class="train-number"><span class="train-glyph">🚆</span><span id="backTrainNumber">18774</span></div><div class="main-row"><div id="backDeparture" class="departure">18:08</div><div id="backStatus" class="status-pill neutral">PROGRAMMATO</div></div></div>
+      <div id="backPunctuality" class="punctuality ok">AD AREZZO · IN ORARIO</div><div id="backInfo" class="timing-split">
+        <div class="timing-cell"><div class="timing-label">Arrivo ad Arezzo</div><div id="backBoardTime" class="timing-time">18:08</div><div id="backBoardDelta" class="timing-delta ok">in orario</div></div>
+        <div class="timing-cell"><div class="timing-label">Arrivo a Figline</div><div id="backDestTime" class="timing-time">18:48</div><div id="backDestDelta" class="timing-delta ok">in orario</div></div>
+      </div>
+      <div id="backLive" class="live-note">Dati live in caricamento…</div>
+      <div class="divider"></div>
+      <div class="weather-strip">
+        <div class="weather-item"><span class="weather-city">Arezzo</span><span id="aeI" class="weather-ico">—</span><span id="aeT" class="weather-temp">--°</span></div>
+        <div class="weather-item"><span class="weather-city">Figline</span><span id="feI" class="weather-ico">—</span><span id="feT" class="weather-temp">--°</span></div>
+      </div>
+    </article>
+
+    <aside class="scooter glass">
+      <div class="scooter-icon">🛴</div>
+      <div class="scooter-copy"><div class="scooter-title">Monopattino</div><div id="scooterNote" class="scooter-sub">Controlla pioggia e ritardo prima di uscire</div></div>
+      <div style="color:var(--muted)">›</div>
+    </aside>
+  </section>
+  <div class="footer">Trace UI 2.0 · Dati ferroviari e meteo</div></div>
+</main>
+
+<script>
+(()=>{
+"use strict";
+const VERSION="4.9-live-data-branch";
+const FIGLINE={lat:43.6198,lon:11.4719}, AREZZO={lat:43.4633,lon:11.8796};
+const $=s=>document.querySelector(s);
+const ui={
+ greeting:$("#greeting"),meta:$("#refreshMeta"),refresh:$("#refreshBtn"),notice:$("#notice"),
+ outTrainNumber:$("#outTrainNumber"),outDeparture:$("#outDeparture"),outStatus:$("#outStatus"),outPunctuality:$("#outPunctuality"),outInfo:$("#outInfo"),outLive:$("#outLive"),outBoardTime:$("#outBoardTime"),outBoardDelta:$("#outBoardDelta"),outDestTime:$("#outDestTime"),outDestDelta:$("#outDestDelta"),
+ backTrainNumber:$("#backTrainNumber"),backDeparture:$("#backDeparture"),backStatus:$("#backStatus"),backPunctuality:$("#backPunctuality"),backInfo:$("#backInfo"),backLive:$("#backLive"),backBoardTime:$("#backBoardTime"),backBoardDelta:$("#backBoardDelta"),backDestTime:$("#backDestTime"),backDestDelta:$("#backDestDelta"),
+ fmI:$("#fmI"),fmT:$("#fmT"),amI:$("#amI"),amT:$("#amT"),aeI:$("#aeI"),aeT:$("#aeT"),feI:$("#feI"),feT:$("#feT"),
+ scooter:$("#scooterNote")
+};
+function romeDateParts(date=new Date()){
+ const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date);
+ return Object.fromEntries(p.filter(x=>x.type!=="literal").map(x=>[x.type,x.value]));
+}
+function todayRome(){const p=romeDateParts();return `${p.year}-${p.month}-${p.day}`}
+function clock(date=new Date()){const p=romeDateParts(date);return `${p.hour}:${p.minute}`}
+function setGreeting(){const h=Number(romeDateParts().hour);ui.greeting.textContent=h<12?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera"}
+function statusClass(el,c){el.className="status-pill "+c}
+
+function resetForNewDay(){
+ const today=todayRome();
+ const replacement=today>="2026-10-12" && today<="2026-12-04";
+ ui.outTrainNumber.textContent=replacement?"34221":"4099";
+ ui.backTrainNumber.textContent="18774";
+ ui.outDeparture.textContent=replacement?"06:55":"07:00";
+ ui.backDeparture.textContent="18:08";
+
+ ui.outStatus.textContent="IN ORARIO"; statusClass(ui.outStatus,"ok");
+ ui.backStatus.textContent="IN ORARIO"; statusClass(ui.backStatus,"ok");
+
+ ui.outPunctuality.textContent="A FIGLINE · IN ORARIO";
+ ui.outPunctuality.className="punctuality ok";
+ ui.backPunctuality.textContent="AD AREZZO · IN ORARIO";
+ ui.backPunctuality.className="punctuality ok";
+
+ ui.outBoardTime.textContent=replacement?"06:55":"07:00";
+ ui.outDestTime.textContent=replacement?"07:31":"07:36";
+ ui.backBoardTime.textContent="18:08";
+ ui.backDestTime.textContent="18:48";
+
+ for(const el of [ui.outBoardDelta,ui.outDestDelta,ui.backBoardDelta,ui.backDestDelta]){
+   el.textContent="in orario";
+   el.className="timing-delta ok";
+ }
+ ui.outLive.textContent="Controllo automatico prima della partenza";
+ ui.backLive.textContent="Controllo automatico prima della partenza";
+}
+
+function dataAgeMinutes(iso){
+ if(!iso)return Infinity;
+ const t=Date.parse(iso); if(!Number.isFinite(t))return Infinity;
+ return Math.max(0,(Date.now()-t)/60000);
+}
+function dataClock(iso){
+ const t=Date.parse(iso); if(!Number.isFinite(t))return "--:--";
+ return clock(new Date(t));
+}
+let lastTrainGeneratedAt=null;
+
+function renderTrain(key,d){
+ const dep=key==="out"?ui.outDeparture:ui.backDeparture, st=key==="out"?ui.outStatus:ui.backStatus,
+ punct=key==="out"?ui.outPunctuality:ui.backPunctuality,
+ inf=key==="out"?ui.outInfo:ui.backInfo, live=key==="out"?ui.outLive:ui.backLive;
+ const trainNumberEl=key==="out"?ui.outTrainNumber:ui.backTrainNumber;
+ if(d?.number)trainNumberEl.textContent=d.number;
+ if(d?.departureScheduled)dep.textContent=d.departureScheduled;
+ const staleSource=d?.liveAvailable===false || (d?.dataDate && d.dataDate!==todayRome());
+ const departed=Boolean(d?.departureActual || d?.started===true || d?.status==="DEPARTED");
+ if(staleSource && !departed){
+   st.textContent="DATI NON LIVE";statusClass(st,"delay");
+   const stationLabel=key==="out"?"A FIGLINE":"AD AREZZO";
+   punct.textContent=`${stationLabel} · VERIFICA NON DISPONIBILE`;
+   punct.className="punctuality neutral";
+   const boardTimeEl=key==="out"?ui.outBoardTime:ui.backBoardTime;
+   const boardDeltaEl=key==="out"?ui.outBoardDelta:ui.backBoardDelta;
+   const destTimeEl=key==="out"?ui.outDestTime:ui.backDestTime;
+   const destDeltaEl=key==="out"?ui.outDestDelta:ui.backDestDelta;
+   boardTimeEl.textContent=d?.boardingArrivalScheduled||d?.departureScheduled||"--:--";
+   destTimeEl.textContent=d?.arrivalScheduled||"--:--";
+   boardDeltaEl.textContent="non verificato";boardDeltaEl.className="timing-delta";
+   destDeltaEl.textContent="non verificato";destDeltaEl.className="timing-delta";
+   live.textContent="Controllo live non riuscito · nuovo tentativo automatico";
+   return;
+ }
+ let cls="neutral",txt="IN ORARIO";
+ const boardingDelay=Number(d?.boardingDelayMinutes ?? d?.delayMinutes ?? 0);
+ if(d?.cancelled){txt="SOPPRESSO";cls="bad"}
+ else if(departed){
+   txt=boardingDelay>0?`PARTITO +${Math.round(boardingDelay)}`:"PARTITO";
+   cls=boardingDelay>=15?"bad":boardingDelay>0?"delay":"ok";
+ }
+ else if(boardingDelay>0){
+   txt=`+ ${Math.round(boardingDelay)} MIN`;
+   cls=boardingDelay>=15?"bad":"delay";
+ }else{
+   txt="IN ORARIO";cls="ok";
+ }
+ st.textContent=txt;statusClass(st,cls);
+
+ const stationLabel=key==="out"?"A FIGLINE":"AD AREZZO";
+ let pTxt="IN ORARIO",pCls="ok";
+ if(d?.cancelled){pTxt="SOPPRESSO";pCls="bad"}
+ else if(boardingDelay>0){pTxt=`+ ${Math.round(boardingDelay)} MIN`;pCls="late"}
+ else if(boardingDelay<0){pTxt=`− ${Math.abs(Math.round(boardingDelay))} MIN`;pCls="early"}
+ punct.textContent=`${stationLabel} · ${pTxt}`;
+ punct.className="punctuality "+pCls;
+
+ const boardTime=d?.boardingArrivalActual||d?.boardingArrivalExpected||d?.departureExpected||d?.departureScheduled||"--:--";
+ const destTime=d?.arrivalActual||d?.arrivalExpected||d?.arrivalScheduled||"--:--";
+ const destDelay=Number(d?.destinationDelayMinutes ?? d?.delayMinutes ?? 0);
+ const boardTimeEl=key==="out"?ui.outBoardTime:ui.backBoardTime;
+ const boardDeltaEl=key==="out"?ui.outBoardDelta:ui.backBoardDelta;
+ const destTimeEl=key==="out"?ui.outDestTime:ui.backDestTime;
+ const destDeltaEl=key==="out"?ui.outDestDelta:ui.backDestDelta;
+ const deltaView=(mins)=>{
+   const n=Math.round(Number(mins)||0);
+   if(n>0)return {text:`+${n} min`,cls:"late"};
+   if(n<0)return {text:`−${Math.abs(n)} min`,cls:"early"};
+   return {text:"in orario",cls:"ok"};
+ };
+ const bd=deltaView(boardingDelay),dd=deltaView(destDelay);
+ boardTimeEl.textContent=boardTime; boardDeltaEl.textContent=bd.text; boardDeltaEl.className="timing-delta "+bd.cls;
+ destTimeEl.textContent=destTime; destDeltaEl.textContent=dd.text; destDeltaEl.className="timing-delta "+dd.cls;
+ let bits=[];
+ if(d?.departureActual)bits.push(`Partenza effettiva ${d.departureActual}`);
+ else if(departed && d?.boardingArrivalActual)bits.push(`Partito · passaggio alla stazione di salita ${d.boardingArrivalActual}`);
+ else if(departed)bits.push("Partito");
+ else if(d?.trainStarted && d?.lastDetection)bits.push(`Treno in viaggio · ultimo rilevamento: ${d.lastDetection}`);
+ else if(d?.lastDetection && d.lastDetection!=="--")bits.push(`Ultimo rilevamento: ${d.lastDetection}`);
+ if(d?.dataDate && d.dataDate!==todayRome())bits.push("dato non odierno");
+ if(d?.provisional)bits.push("controllo automatico prima della partenza");
+ else if(d?.staleLive||d?.fetchError)bits.push("ultimo dato verificato mantenuto · nuovo controllo in corso");
+ live.textContent=bits.length?bits.join(" · "):"Stato live ViaggiaTreno";
+}
+function weatherIcon(code){
+ code=Number(code);if(code===0)return"☀️";if([1,2].includes(code))return"🌤️";if(code===3)return"☁️";
+ if([45,48].includes(code))return"🌫️";if([51,53,55,56,57].includes(code))return"🌦️";
+ if([61,63,65,66,67,80,81,82].includes(code))return"🌧️";if([71,73,75,77,85,86].includes(code))return"🌨️";
+ if([95,96,99].includes(code))return"⛈️";return"🌥️";
+}
+async function forecast(point){
+ const q=new URLSearchParams({latitude:String(point.lat),longitude:String(point.lon),hourly:"temperature_2m,weather_code,precipitation_probability",timezone:"Europe/Rome",forecast_days:"1"});
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?${q}`,{cache:"no-store"});if(!r.ok)throw new Error("meteo");return r.json();
+}
+function atHour(d,h){
+ const hh=String(h).padStart(2,"0")+":00",times=d?.hourly?.time||[];let i=times.findIndex(x=>x.endsWith(hh));if(i<0)i=0;
+ return {temp:Math.round(d.hourly.temperature_2m[i]),code:d.hourly.weather_code[i],rain:Number(d.hourly.precipitation_probability[i]||0)}
+}
+function putWeather(o,ico,temp){ico.textContent=weatherIcon(o.code);temp.textContent=`${o.temp}°`}
+async function loadWeather(){
+ try{
+  const [f,a]=await Promise.all([forecast(FIGLINE),forecast(AREZZO)]);
+  const fm=atHour(f,7),am=atHour(a,8),ae=atHour(a,18),fe=atHour(f,19);
+  putWeather(fm,ui.fmI,ui.fmT);putWeather(am,ui.amI,ui.amT);putWeather(ae,ui.aeI,ui.aeT);putWeather(fe,ui.feI,ui.feT);
+  const wet=[fm,am,ae,fe].some(x=>x.rain>=45||["🌧️","⛈️","🌨️"].includes(weatherIcon(x.code)));
+  ui.scooter.textContent=wet?"Possibile pioggia: controlla prima di partire col monopattino":"Meteo favorevole: controlla comunque lo stato del treno prima di uscire";
+ }catch(e){ui.scooter.textContent="Meteo momentaneamente non disponibile"}
+}
+async function loadTrains(){
+ const r=await fetch(`https://raw.githubusercontent.com/MarcoVeneri/Train/live-data/data/trains.json?v=${Date.now()}`,{cache:"no-store",mode:"cors"});
+ if(!r.ok)throw new Error("Dati ferroviari non disponibili");
+ const data=await r.json();
+ lastTrainGeneratedAt=data?.generatedAt||null;
+ const staleDay=data?.dataDate && data.dataDate!==todayRome();
+
+ // A mezzanotte non mostriamo più ritardi/stati del giorno precedente.
+ // Restiamo in attesa finché il backend non pubblica il primo dato del nuovo giorno.
+ if(staleDay){
+   resetForNewDay();
+   ui.notice.classList.remove("show");
+   return data;
+ }
+
+ renderTrain("out",data?.trains?.["4099"]);renderTrain("back",data?.trains?.["18774"]);
+ const age=dataAgeMinutes(data?.generatedAt);
+ const hardSourceFailed=Object.values(data?.trains||{}).some(x=>x?.liveAvailable===false || (x?.dataDate && x.dataDate!==todayRome()));
+ const provisional=Object.values(data?.trains||{}).some(x=>x?.provisional===true);
+ const nowParts=romeDateParts();
+ const hm=Number(nowParts.hour)*60+Number(nowParts.minute);
+ const activeWindow=(hm>=360&&hm<=570)||(hm>=1020&&hm<=1260);
+ if(hardSourceFailed){
+   ui.notice.textContent="Dati live momentaneamente non disponibili.";
+   ui.notice.classList.add("show");
+ }else if(age>25 && activeWindow && !provisional){
+   ui.notice.textContent=`Ultimo controllo ferroviario ${Math.round(age)} minuti fa.`;
+   ui.notice.classList.add("show");
+   for(const el of [ui.outStatus,ui.backStatus]){
+     if(el.textContent==="IN ORARIO"){el.textContent="DATI NON LIVE";statusClass(el,"delay")}
+   }
+ }else{ui.notice.classList.remove("show")}
+ return data;
+}
+async function refreshAll(){
+ ui.refresh.disabled=true;ui.refresh.textContent="…";let trainOk=false;
+ try{await loadTrains();trainOk=true}catch(e){
+  ui.notice.textContent="Dati live dei treni momentaneamente non disponibili. Gli orari programmati restano visibili.";
+  ui.notice.classList.add("show");
+ }
+ await loadWeather();
+ ui.meta.textContent=trainOk&&lastTrainGeneratedAt?`Dati ${dataClock(lastTrainGeneratedAt)} · aggiornamento automatico ogni 5 min`:`Controllo ${clock()} · dati ferroviari non disponibili`;
+ ui.refresh.disabled=false;ui.refresh.textContent="↻";
+}
+ui.refresh.addEventListener("click",refreshAll);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshAll()});
+
+let activeDay=todayRome();
+function watchDayChange(){
+ const nowDay=todayRome();
+ if(nowDay!==activeDay){
+   activeDay=nowDay;
+   resetForNewDay();
+   ui.notice.classList.remove("show");
+   refreshAll();
+ }
+}
+
+setGreeting();
+resetForNewDay();
+setInterval(setGreeting,60000);
+setInterval(watchDayChange,15000);
+refreshAll();
+setInterval(refreshAll,120000);
+})();
+</script>
+</body></html>

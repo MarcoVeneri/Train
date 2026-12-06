@@ -6,8 +6,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#080a0f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#132b4c" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#142b49" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Treni Figline">
@@ -16,116 +16,75 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <title>Train</title>
   <style>
-    :root{
-      color-scheme:light dark;
-      --bg:#f4f6fa;--text:#07122f;--muted:#65708a;--border:rgba(103,116,145,.22);
-      --shadow:0 18px 50px rgba(54,72,104,.10);--green:#28c866;--orange:#ff8a2b;
-      --red:#ff4d4f;--blue:#3478f6;--purple:#6c63ff;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:
-      radial-gradient(circle at 75% 6%,rgba(255,209,112,.18),transparent 24%),
-      radial-gradient(circle at 12% 15%,rgba(130,170,255,.14),transparent 30%),var(--bg);
-      color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
-      -webkit-font-smoothing:antialiased}
-    body{min-height:100dvh;overflow-x:hidden}
-    button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-    .app{width:min(100%,520px);min-height:100dvh;margin:0 auto;padding:
-      max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right))
-      max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));position:relative}
-    .hero{position:relative;min-height:174px;padding:10px 6px 12px;overflow:hidden;border-radius:0 0 34px 34px}
-    .hero:before,.hero:after{content:"";position:absolute;pointer-events:none;z-index:-2}
-    .hero:before{left:-15%;right:-12%;bottom:4px;height:88px;background:
-      radial-gradient(ellipse at 13% 100%,rgba(102,126,162,.22) 0 44%,transparent 45%),
-      radial-gradient(ellipse at 48% 105%,rgba(112,133,165,.20) 0 50%,transparent 51%),
-      radial-gradient(ellipse at 83% 108%,rgba(83,110,150,.18) 0 49%,transparent 50%)}
-    .hero:after{width:92px;height:92px;border-radius:50%;right:18px;top:70px;background:rgba(255,218,128,.24);box-shadow:0 0 55px rgba(255,211,102,.22);z-index:-3}
-    .topline{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-    .route-mini{font-size:15px;color:var(--muted);margin-top:7px}
-    h1{font-size:clamp(38px,11vw,54px);letter-spacing:-.055em;line-height:.94;margin:7px 0 10px;font-weight:760}
-    .refresh-meta{font-size:13px;color:var(--muted)}
-    .actions{display:flex;gap:8px}
-    .circle{width:48px;height:48px;border:1px solid rgba(255,255,255,.58);background:rgba(255,255,255,.40);
-      backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:50%;display:grid;place-items:center;
-      font-size:21px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 28px rgba(43,60,90,.08);cursor:pointer}
-    .circle:active{transform:scale(.985)}
-    .cards{display:grid;gap:14px}
-    .glass{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.55));
-      border:1px solid rgba(255,255,255,.76);backdrop-filter:blur(26px) saturate(145%);
-      -webkit-backdrop-filter:blur(26px) saturate(145%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.88)}
-    .train-card{border-radius:30px;padding:18px 18px 15px;position:relative;overflow:hidden;min-height:310px}
-    .train-card:after{content:"";position:absolute;right:-12px;top:70px;width:190px;height:100px;opacity:.10;
-      background:linear-gradient(160deg,transparent 0 34%,rgba(65,89,126,.75) 35% 38%,transparent 39%),
-      linear-gradient(180deg,transparent 0 58%,rgba(65,89,126,.55) 59% 64%,transparent 65%);transform:skewX(-8deg);pointer-events:none}
-    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-    .trip-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:780;letter-spacing:.02em}
-    .trip-pill.out{color:#179650;background:rgba(40,200,102,.10)} .trip-pill.back{color:#246de4;background:rgba(52,120,246,.11)}
-    .dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
-    .brand{font-size:10px;font-weight:750;letter-spacing:.16em;color:#98a0b3}
-    .route-line{font-size:19px;font-weight:650;letter-spacing:-.025em;margin-top:13px}
-    .train-number{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:32px;font-weight:780;letter-spacing:-.035em}
-    .train-glyph{font-size:26px;opacity:.82}
-    .main-row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:3px}
-    .departure{font-size:clamp(58px,18vw,82px);font-weight:790;letter-spacing:-.065em;line-height:.93}
-    .status-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:128px;padding:12px 14px;border-radius:999px;
-      font-size:15px;font-weight:800;letter-spacing:.03em;box-shadow:0 9px 24px rgba(0,0,0,.09)}
-    .status-pill.ok{background:linear-gradient(135deg,#35cf73,#22ba5b);color:#fff}
-    .status-pill.delay{background:linear-gradient(135deg,#ff9f43,#ff7b20);color:#fff}
-    .status-pill.bad{background:linear-gradient(135deg,#ff625f,#eb3438);color:#fff}
-    .status-pill.neutral{background:rgba(119,130,151,.13);color:var(--muted);box-shadow:none}
-    .punctuality{display:flex;align-items:center;justify-content:center;width:100%;margin-top:12px;padding:11px 14px;border-radius:16px;font-size:15px;font-weight:900;letter-spacing:.015em;border:1px solid transparent;box-shadow:0 8px 22px rgba(0,0,0,.06)}
-    .punctuality.ok{color:#0d7a3d;background:linear-gradient(135deg,rgba(40,200,102,.18),rgba(40,200,102,.09));border-color:rgba(40,200,102,.32)}
-    .punctuality.late{color:#fff;background:linear-gradient(135deg,#ff625f,#e73a40);border-color:rgba(255,77,79,.45);box-shadow:0 10px 24px rgba(231,58,64,.20)}
-    .punctuality.early{color:#1e63c9;background:linear-gradient(135deg,rgba(52,120,246,.18),rgba(52,120,246,.09));border-color:rgba(52,120,246,.30)}
-    .punctuality.bad{color:#fff;background:linear-gradient(135deg,#ff3b30,#c71f2a);border-color:rgba(255,59,48,.48);box-shadow:0 10px 24px rgba(199,31,42,.22)}
-    .timing-split{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;border:1px solid rgba(82,96,126,.22);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
-    .timing-cell{position:relative;padding:11px 7px 10px;text-align:center;min-width:0}
-    .timing-cell:first-child{background:rgba(40,200,102,.055)}
-    .timing-cell:last-child{background:rgba(52,120,246,.055)}
-    .timing-cell+.timing-cell{border-left:3px solid rgba(92,104,132,.28)}
-    .timing-label{font-size:10px;font-weight:850;letter-spacing:.045em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-    .timing-time{font-size:52px;font-weight:900;letter-spacing:-.06em;margin-top:4px;line-height:.95;white-space:nowrap}
-    .timing-delta{font-size:11px;font-weight:850;margin-top:4px;color:var(--muted)}
-    .timing-delta.late{color:#d6373e}.timing-delta.early{color:#246de4}.timing-delta.ok{color:#179650}
-    .subinfo{font-size:14px;color:#4e5a75;margin-top:7px;min-height:19px}
-    .live-note{font-size:10px;color:#8791a7;margin-top:5px;min-height:14px}
-    .divider{height:1px;background:var(--border);margin:13px 0 10px}
-    .weather-strip{display:grid;grid-template-columns:1fr 1fr;align-items:center}
-    .weather-item{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;padding:4px 6px}
-    .weather-item+.weather-item{border-left:1px solid var(--border)}
-    .weather-city{font-size:13px;color:#42516f;white-space:nowrap}.weather-ico{font-size:27px;line-height:1}
-    .weather-temp{font-size:20px;font-weight:700;white-space:nowrap}
-    .scooter{border-radius:25px;padding:13px 15px;display:flex;align-items:center;gap:13px;margin-top:14px}
-    .scooter-icon{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:rgba(108,99,255,.10)}
-    .scooter-copy{min-width:0;flex:1}.scooter-title{font-weight:750;font-size:16px}.scooter-sub{font-size:12px;color:var(--muted);margin-top:2px}
-    .notice{display:none;margin:0 0 12px;padding:10px 12px;border-radius:16px;background:rgba(255,138,43,.12);color:#a75a15;
-      font-size:12px;border:1px solid rgba(255,138,43,.18)} .notice.show{display:block}
-    .footer{text-align:center;color:#a0a7b8;font-size:8px;letter-spacing:.28em;margin:15px 0 0;text-transform:uppercase}
-    @media(max-height:760px){
-      .app{padding-top:max(8px,env(safe-area-inset-top))}.hero{min-height:128px}.hero:after{top:44px}
-      h1{font-size:37px;margin:4px 0 6px}.route-mini{margin-top:2px;font-size:13px}.refresh-meta{font-size:11px}
-      .circle{width:42px;height:42px;font-size:18px}.cards{gap:9px}.train-card{min-height:0;padding:14px 15px 12px;border-radius:25px}
-      .trip-pill{padding:5px 10px;font-size:11px}.route-line{font-size:16px;margin-top:8px}.train-number{font-size:26px;margin-top:5px}.timing-time{font-size:48px!important}
-      .train-glyph{font-size:21px}.departure{font-size:55px}.status-pill{padding:9px 11px;min-width:111px;font-size:13px}
-      .subinfo{font-size:12px;margin-top:4px}.live-note{font-size:9px}.divider{margin:9px 0 6px}
-      .weather-ico{font-size:22px}.weather-temp{font-size:17px}.weather-city{font-size:11px}
-      .scooter{padding:9px 12px;margin-top:9px}.scooter-icon{width:38px;height:38px;font-size:20px}.scooter-title{font-size:14px}.scooter-sub{font-size:10px}.footer{display:none}
-    }
-    @media(min-width:700px){
-      .app{width:min(100%,980px);padding:24px}.hero{min-height:160px;padding-inline:14px}.cards{grid-template-columns:1fr 1fr}
-      .scooter{grid-column:1/-1}.train-card{min-height:360px}.departure{font-size:76px}.timing-time{font-size:58px}
-    }
-    @media(prefers-color-scheme:dark){
-      :root{--bg:#080a0f;--text:#f5f7ff;--muted:#9aa5bd;--border:rgba(255,255,255,.13);--shadow:0 18px 60px rgba(0,0,0,.26)}
-      .glass{background:linear-gradient(145deg,rgba(35,40,53,.82),rgba(18,21,30,.69));border-color:rgba(255,255,255,.12);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.10)}
-      .circle{background:rgba(40,44,57,.65);border-color:rgba(255,255,255,.11)}.subinfo,.weather-city{color:#b8c1d4}.timing-split{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.13)}.timing-cell:first-child{background:rgba(40,200,102,.07)}.timing-cell:last-child{background:rgba(52,120,246,.07)}.timing-cell+.timing-cell{border-left-color:rgba(255,255,255,.22)}.punctuality.ok{color:#77e6a2}.punctuality.late{color:#ff8b8e}.punctuality.early{color:#8fb8ff}
-    }
-  </style>
+
+/* TRACE UI 2.0 — Train / journey board */
+:root{color-scheme:light dark;--bg:#f4f6fa;--panel:#fff;--text:#17243a;--muted:#52647a;--border:#dce4ed;--blue:#1559bc;--tint:#eaf2ff;--green:#107947;--greenbg:#e6f4eb;--red:#b92e40;--redbg:#fdecef;--orange:#965405;--orangebg:#fff0d6;--rail:#cbd8e8;--head:#132b4c}
+@media(prefers-color-scheme:dark){:root{--bg:#101824;--panel:#1a2636;--text:#edf3fb;--muted:#a9b9cd;--border:#344256;--blue:#8ab7ff;--tint:#253b58;--green:#7bd8a5;--greenbg:#204537;--red:#ff9ba5;--redbg:#472936;--orange:#ffd18b;--orangebg:#47381e;--rail:#40536d;--head:#142b49}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.app{width:min(100%,850px);margin:auto;padding:0 0 max(24px,env(safe-area-inset-bottom))}
+.hero{background:var(--head);color:#fff;padding:max(15px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) 17px max(17px,env(safe-area-inset-left))}
+.topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.headerBrand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:800;letter-spacing:-.045em}.brandmark{width:29px;height:29px;display:grid;place-items:center;background:#fff;color:var(--head);border-radius:8px}.brandmark svg{width:19px;height:19px}
+.buildMark{font-size:9px;letter-spacing:.08em;font-weight:750;color:#c1d5ef;margin:5px 0 12px}
+.route-mini{font-size:14px;font-weight:700;color:#fff;line-height:1.35}
+h1{font-size:13px;font-weight:650;margin:5px 0;letter-spacing:0;color:#d4e1f1}
+.refresh-meta{font-size:11px;color:#c1d5ef;line-height:1.45;overflow-wrap:anywhere}
+.circle{width:44px;height:44px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:10px;font-size:23px;display:grid;place-items:center}
+.content{padding:18px max(15px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left))}
+.boardTitle{font-size:22px;font-weight:790;letter-spacing:-.035em;margin:0 0 4px}.boardCaption{font-size:12px;color:var(--muted);margin:0 0 14px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.glass{background:var(--panel);border:1px solid var(--border);border-radius:12px}
+.train-card{padding:14px;min-width:0}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.trip-pill{display:inline-flex;align-items:center;gap:6px;border-radius:5px;padding:5px 8px;font-size:10px;font-weight:800;letter-spacing:.035em}
+.trip-pill.out{background:var(--greenbg);color:var(--green)}.trip-pill.back{background:var(--tint);color:var(--blue)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.brand{font-size:10px;color:var(--muted);font-weight:750;letter-spacing:.08em}
+.route-line{font-size:16px;font-weight:790;line-height:1.3;letter-spacing:-.025em;margin:12px 0 8px}
+.route-line span{display:block;font-size:11px;color:var(--muted);font-weight:550;opacity:1!important;letter-spacing:0}
+.train-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.train-number{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.train-glyph{font-size:17px}
+.main-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
+.departure{font-size:21px;font-weight:780;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.departure:before{content:"PROGR. ";font-size:9px;color:var(--muted);font-weight:650;letter-spacing:0}
+.status-pill{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:6px 8px;font-size:11px;line-height:1.25;font-weight:800;white-space:normal;text-align:center}
+.status-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.status-pill.ok{background:var(--greenbg);color:var(--green)}.status-pill.delay{background:var(--orangebg);color:var(--orange)}.status-pill.bad{background:var(--redbg);color:var(--red)}.status-pill.neutral{background:var(--tint);color:var(--muted)}
+.punctuality{font-size:11px;font-weight:750;line-height:1.35;margin:11px 0 0;padding:7px 9px;border-radius:6px;background:var(--tint);color:var(--muted)}
+.punctuality.ok{background:var(--greenbg);color:var(--green)}.punctuality.late,.punctuality.bad{background:var(--redbg);color:var(--red)}.punctuality.early{background:var(--tint);color:var(--blue)}
+.timing-split{position:relative;margin:14px 0 10px;padding-left:23px}
+.timing-split:before{content:"";position:absolute;left:5px;top:21px;bottom:22px;width:2px;background:var(--rail)}
+.timing-cell{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:9px;row-gap:2px;padding:9px 0;min-width:0}
+.timing-cell:before{content:"";position:absolute;left:-23px;top:20px;width:9px;height:9px;border-radius:50%;border:2px solid var(--blue);background:var(--panel)}
+.timing-cell:last-child:before{background:var(--blue)}
+.timing-cell+.timing-cell{border-top:1px solid var(--border)}
+.timing-label{font-size:13px;font-weight:740;line-height:1.3;grid-column:1;grid-row:1}
+.timing-time{font-size:29px;font-weight:820;line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;grid-column:2;grid-row:1/3;text-align:right}
+.timing-delta{font-size:11px;font-weight:680;line-height:1.4;color:var(--muted);grid-column:1}
+.timing-delta.ok{color:var(--green)}.timing-delta.late{color:var(--red)}.timing-delta.early{color:var(--blue)}
+.live-note{font-size:11px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.divider{height:1px;background:var(--border);margin:12px 0 9px}
+.weather-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.weather-item{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 2px;min-width:0}
+.weather-item+.weather-item{border-left:1px solid var(--border)}
+.weather-city{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+.weather-ico{font-size:21px;line-height:1}.weather-temp{font-size:15px;font-weight:750;white-space:nowrap}
+.scooter{display:flex;align-items:center;gap:11px;padding:12px}.scooter-icon{width:38px;height:38px;flex-shrink:0;display:grid;place-items:center;border-radius:9px;background:var(--tint);font-size:22px}
+.scooter-copy{flex:1;min-width:0}.scooter-title{font-size:14px;font-weight:800}.scooter-sub{font-size:12px;color:var(--muted);line-height:1.4;margin-top:3px}
+.notice{display:none;background:var(--orangebg);color:var(--orange);font-size:12px;line-height:1.45;padding:11px;border-radius:8px;margin:0 0 13px}.notice.show{display:block}
+.footer{font-size:11px;color:var(--muted);text-align:center;margin:15px 0 0;line-height:1.5}
+@media(min-width:700px){.hero{border-radius:0 0 14px 14px;padding:23px}.content{padding:25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.scooter{grid-column:1/-1}.train-card{padding:17px}}
+@media(max-width:350px){.content{padding-left:10px;padding-right:10px}.train-card{padding:11px}.train-number{font-size:16px}.departure{font-size:18px}.status-pill{font-size:10px}.timing-time{font-size:26px}.weather-item{gap:4px}.weather-ico{font-size:18px}}
+</style>
 
 <script>
 (function(){
   try{
-    const UI_BUILD="54";
+    const UI_BUILD="55";
     const u=new URL(location.href);
     if(u.searchParams.get("build")!==UI_BUILD){
       u.searchParams.set("build",UI_BUILD);
@@ -148,30 +107,27 @@
   }catch(e){}
 })();
 </script>
-
-  <link rel="stylesheet" href="./train-ios27.css?v=50">
 </head>
 <body>
 <main class="app">
   <section class="hero">
     <div class="topline">
       <div>
-        <div class="route-mini">Figline Valdarno → Arezzo</div>
-        <h1 id="greeting">Buongiorno</h1><div style="font-size:9px;color:var(--muted);margin-top:4px">TRENI v4.9 · Figline ↔ Arezzo</div>
+        <div class="headerBrand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M8 18l-3 3m11-3 3 3"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/></svg></span>Train</div><div class="buildMark">TRACE UI 2.0</div><div class="route-mini">Figline Valdarno ↔ Arezzo</div>
+        <h1 id="greeting">Buongiorno</h1>
         <div id="refreshMeta" class="refresh-meta">Caricamento dati…</div>
       </div>
       <div class="actions"><button id="refreshBtn" class="circle" type="button" aria-label="Aggiorna">↻</button></div>
     </div>
   </section>
 
-  <div id="notice" class="notice"></div>
+  <div class="content"><h2 class="boardTitle">I tuoi treni</h2><p class="boardCaption">Orari, ritardi e arrivi previsti</p><div id="notice" class="notice"></div>
 
   <section class="cards">
     <article class="train-card glass">
       <div class="card-head"><span class="trip-pill out"><span class="dot"></span>ANDATA</span><span class="brand">TRENITALIA</span></div>
       <div class="route-line">Figline Valdarno → Arezzo <span style="opacity:.62">· prosegue Roma Tiburtina</span></div>
-      <div class="train-number"><span class="train-glyph">🚆</span><span id="outTrainNumber">4099</span></div>
-      <div class="main-row"><div id="outDeparture" class="departure">07:00</div><div id="outStatus" class="status-pill neutral">PROGRAMMATO</div></div>
+      <div class="train-summary"><div class="train-number"><span class="train-glyph">🚆</span><span id="outTrainNumber">4099</span></div><div class="main-row"><div id="outDeparture" class="departure">07:00</div><div id="outStatus" class="status-pill neutral">PROGRAMMATO</div></div></div>
       <div id="outPunctuality" class="punctuality ok">A FIGLINE · IN ORARIO</div><div id="outInfo" class="timing-split">
         <div class="timing-cell"><div class="timing-label">Arrivo a Figline</div><div id="outBoardTime" class="timing-time">07:00</div><div id="outBoardDelta" class="timing-delta ok">in orario</div></div>
         <div class="timing-cell"><div class="timing-label">Arrivo ad Arezzo</div><div id="outDestTime" class="timing-time">07:36</div><div id="outDestDelta" class="timing-delta ok">in orario</div></div>
@@ -187,8 +143,7 @@
     <article class="train-card glass">
       <div class="card-head"><span class="trip-pill back"><span class="dot"></span>RITORNO</span><span class="brand">TRENITALIA</span></div>
       <div class="route-line">Arezzo → Figline Valdarno</div>
-      <div class="train-number"><span class="train-glyph">🚆</span><span id="backTrainNumber">18774</span></div>
-      <div class="main-row"><div id="backDeparture" class="departure">18:08</div><div id="backStatus" class="status-pill neutral">PROGRAMMATO</div></div>
+      <div class="train-summary"><div class="train-number"><span class="train-glyph">🚆</span><span id="backTrainNumber">18774</span></div><div class="main-row"><div id="backDeparture" class="departure">18:08</div><div id="backStatus" class="status-pill neutral">PROGRAMMATO</div></div></div>
       <div id="backPunctuality" class="punctuality ok">AD AREZZO · IN ORARIO</div><div id="backInfo" class="timing-split">
         <div class="timing-cell"><div class="timing-label">Arrivo ad Arezzo</div><div id="backBoardTime" class="timing-time">18:08</div><div id="backBoardDelta" class="timing-delta ok">in orario</div></div>
         <div class="timing-cell"><div class="timing-label">Arrivo a Figline</div><div id="backDestTime" class="timing-time">18:48</div><div id="backDestDelta" class="timing-delta ok">in orario</div></div>
@@ -207,7 +162,7 @@
       <div style="color:var(--muted)">›</div>
     </aside>
   </section>
-  <div class="footer">piccoli viaggi · grandi giorni</div>
+  <div class="footer">Trace UI 2.0 · Dati ferroviari e meteo</div></div>
 </main>
 
 <script>

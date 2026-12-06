@@ -1,11 +1,11 @@
 {
-  "name": "Treni Figline Arezzo v4.9",
+  "name": "Train · Figline Arezzo",
   "short_name": "Treni",
-  "start_url": "./treno-v4.html?build=54",
+  "start_url": "./treno-v4.html?build=55",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f6fa",
-  "theme_color": "#f4f6fa",
+  "theme_color": "#132b4c",
   "description": "Dashboard automatica per i collegamenti pendolari tra Figline Valdarno e Arezzo.",
   "icons": [
     {
