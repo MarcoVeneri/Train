@@ -106,10 +106,19 @@ def api_text(path):
 
 
 def api_json(path):
-    text = api_text(path)
-    if not text.strip():
-        raise RuntimeError("risposta vuota")
-    return json.loads(text)
+    # A successful HTTP response may still be HTML, plain text or malformed JSON.
+    # Validate the body before accepting an endpoint; try the remaining bases.
+    errors = []
+    for base in BASES:
+        try:
+            body = get_text_url(base + path)
+            value = json.loads(body)
+            if not isinstance(value, dict) or not value:
+                raise ValueError("JSON non valido: oggetto atteso")
+            return value
+        except Exception as e:
+            errors.append(f"{base}: {e}")
+    raise RuntimeError(f"Nessun JSON valido per {path}: " + " | ".join(errors))
 
 
 def normalize(s):
@@ -139,15 +148,21 @@ def parse_autocomplete(line):
 
 def identity_for_today(number):
     today_short, today_iso = today_strings()
-    txt = api_text(f"/cercaNumeroTrenoTrenoAutocomplete/{number}")
-    items = [parse_autocomplete(x.strip()) for x in txt.splitlines() if x.strip()]
-    items = [x for x in items if x]
-    same_day = [x for x in items if x["date"] == today_short]
-    if same_day:
-        return same_day[0]
+    for base in BASES:
+        try:
+            txt = get_text_url(base + f"/cercaNumeroTrenoTrenoAutocomplete/{number}")
+            items = [parse_autocomplete(x.strip()) for x in txt.splitlines() if x.strip()]
+            same_day = [x for x in items if x and x["date"] == today_short and x["number"] == str(number)]
+            if same_day:
+                return same_day[0]
+        except Exception:
+            continue
 
     one = api_json(f"/cercaNumeroTreno/{number}")
     if one and one.get("codLocOrig") and one.get("millisDataPartenza"):
+        departure_day = datetime.fromtimestamp(int(one["millisDataPartenza"]) / 1000, ROME).strftime("%Y-%m-%d")
+        if departure_day != today_iso:
+            raise RuntimeError(f"Treno {number}: identità di un giorno diverso ({departure_day})")
         return {
             "number": str(number),
             "originName": one.get("descLocOrig"),
