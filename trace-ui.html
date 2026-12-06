@@ -189,7 +189,7 @@ function statusClass(el,c){el.className="status-pill "+c}
 
 function resetForNewDay(){
  const today=todayRome();
- const replacement=today>="2026-10-12" && today<="2026-12-04";
+ const replacement=today>="2026-10-12" && today<="2026-12-06";
  ui.outTrainNumber.textContent=replacement?"34221":"4099";
  ui.backTrainNumber.textContent="18774";
  ui.outDeparture.textContent=replacement?"06:55":"07:00";

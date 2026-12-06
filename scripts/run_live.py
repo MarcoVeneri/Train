@@ -17,11 +17,11 @@ core.should_monitor = lambda _number: True
 
 # RFI planned works: RV 4099 is cancelled from 12 Oct to 4 Dec 2026 and is
 # replaced by RV 34221. At Figline the replacement departs 06:55 and reaches
-# Arezzo at 07:31. From 5 Dec the normal 4099 mapping is used again automatically.
+# Arezzo at 07:31. RFI live boards confirm 34221 on 5 and 6 Dec as well. After that, verify either train number automatically.
 REPLACEMENTS = {
     "4099": {
         "from": date(2026, 10, 12),
-        "to": date(2026, 12, 4),
+        "to": date(2026, 12, 6),
         "number": "34221",
         "departure": "06:55",
         "arrival": "07:31",
@@ -47,15 +47,37 @@ _original_unavailable = core.unavailable_payload
 
 
 def train_data(number, fr, to):
-    cfg = replacement(number)
-    service_number = cfg["number"] if cfg else str(number)
-    payload = _original_train_data(service_number, fr, to)
-    if cfg:
-        payload["logicalNumber"] = str(number)
-        payload["replacementFor"] = str(number)
-        payload["temporaryReplacement"] = True
-        payload["source"] = f"ViaggiaTreno · sostitutivo {service_number}"
-    return payload
+    logical = str(number)
+    cfg = replacement(logical)
+    known = REPLACEMENTS.get(logical)
+    primary = cfg["number"] if cfg else logical
+    candidates = [primary]
+    if known:
+        candidates.append(logical if cfg else known["number"])
+    errors = []
+    cancelled = None
+    for service_number in candidates:
+        try:
+            payload = _original_train_data(service_number, fr, to)
+            if service_number != logical:
+                # Match the known commuter slot, never an unrelated train.
+                if (payload.get("departureScheduled") != known["departure"]
+                        or payload.get("arrivalScheduled") != known["arrival"]):
+                    raise RuntimeError("Orari del sostitutivo non corrispondenti")
+                payload["logicalNumber"] = logical
+                payload["replacementFor"] = logical
+                payload["temporaryReplacement"] = True
+                payload["source"] = f"ViaggiaTreno · sostitutivo {service_number}"
+            if payload.get("cancelled"):
+                if cancelled is None:
+                    cancelled = payload
+                continue
+            return payload
+        except Exception as exc:
+            errors.append(f"{service_number}: {exc}")
+    if cancelled is not None:
+        return cancelled
+    raise RuntimeError(" | ".join(errors))
 
 
 def baseline_payload(number, fr, to, error=None):
