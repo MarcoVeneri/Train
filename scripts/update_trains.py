@@ -134,15 +134,25 @@ def today_strings():
 
 
 def parse_autocomplete(line):
-    m = re.search(r"(\d+)\s*-\s*([^|]+?)\s*-\s*(\d{2}/\d{2}/\d{2})\|(\d+)-(S\d{5})-(\d+)\s*$", line)
+    # ViaggiaTreno has used both dated and undated text formats.
+    left, sep, right = line.strip().rpartition("|")
+    if not sep:
+        return None
+    m = re.fullmatch(r"(\d+)-(S\d{5})-(\d+)", right.strip())
     if not m:
         return None
+    try:
+        day = datetime.fromtimestamp(int(m.group(3)) / 1000, ROME).strftime("%d/%m/%y")
+    except (ValueError, OverflowError, OSError):
+        return None
+    name = re.sub(r"^\d+\s*-\s*", "", left)
+    name = re.sub(r"\s*-\s*\d{2}/\d{2}/\d{2}\s*$", "", name)
     return {
-        "number": m.group(4),
-        "originName": m.group(2).strip(),
-        "date": m.group(3),
-        "originCode": m.group(5),
-        "departureMillis": m.group(6),
+        "number": m.group(1),
+        "originName": name.strip(),
+        "date": day,
+        "originCode": m.group(2),
+        "departureMillis": m.group(3),
     }
 
 
@@ -221,8 +231,52 @@ def numeric_delay(values, default=0.0):
 
 
 def train_data(number, from_name, to_name):
-    ident = identity_for_today(number)
-    detail = api_json(f"/andamentoTreno/{ident['originCode']}/{number}/{ident['departureMillis']}")
+    # Known scheduled origin for the 4099 (RFI timetable, Firenze SMN).
+    # Bypass a failed autocomplete, but only accept a verified same-day
+    # response for the requested train and both requested stops.
+    candidates = []
+    errors = []
+    if str(number) == "4099":
+        midnight = datetime.now(ROME).replace(hour=0, minute=0, second=0, microsecond=0)
+        candidates.append(("S06421", str(int(midnight.timestamp() * 1000))))
+    detail = None
+    _, today_iso = today_strings()
+    def try_detail(origin, millis):
+        for base in BASES:
+            try:
+                raw = get_text_url(base + f"/andamentoTreno/{origin}/{number}/{millis}")
+                value = json.loads(raw)
+                if not isinstance(value, dict):
+                    raise ValueError("Risposta non valida")
+                if str(value.get("numeroTreno")) != str(number):
+                    raise ValueError("Numero treno non corrispondente")
+                day = str(value.get("dataPartenzaTrenoAsDate") or value.get("dataPartenza") or "")[:10]
+                if day != today_iso:
+                    stamp = value.get("dataPartenzaTreno") or value.get("millisDataPartenza")
+                    if day or not stamp or datetime.fromtimestamp(int(stamp) / 1000, ROME).strftime("%Y-%m-%d") != today_iso:
+                        raise ValueError("Data corsa non corrispondente")
+                stops = value.get("fermate") or []
+                if not find_stop(stops, from_name) or not find_stop(stops, to_name):
+                    raise ValueError("Fermate richieste non presenti")
+                return value
+            except Exception as exc:
+                errors.append(f"{origin} {base}: {exc}")
+        return None
+
+    for origin, millis in candidates:
+        detail = try_detail(origin, millis)
+        if detail is not None:
+            break
+    if detail is None:
+        try:
+            ident = identity_for_today(number)
+            candidate = (ident["originCode"], ident["departureMillis"])
+            if candidate not in candidates:
+                detail = try_detail(*candidate)
+        except Exception as exc:
+            errors.append(str(exc))
+    if detail is None:
+        raise RuntimeError(f"Treno {number}: nessun dato odierno verificato. " + " | ".join(errors[-5:]))
     stops = detail.get("fermate") or []
     fr = find_stop(stops, from_name)
     to = find_stop(stops, to_name)
