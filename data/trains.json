@@ -28,7 +28,7 @@
       "lastDetection": "NUOVO SALARIO",
       "sourceTimestamp": 1796981850000,
       "dataDate": "2026-12-11",
-      "verifiedAt": "2026-12-11T10:40:36+01:00",
+      "verifiedAt": "2026-12-11T10:46:30+01:00",
       "source": "ViaggiaTreno · sostitutivo 34221",
       "logicalNumber": "4099",
       "replacementFor": "4099",
@@ -61,11 +61,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-11",
-      "verifiedAt": "2026-12-11T10:40:38+01:00",
+      "verifiedAt": "2026-12-11T10:46:32+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-11T10:40:38+01:00",
+  "generatedAt": "2026-12-11T10:46:32+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
