@@ -28,7 +28,7 @@
       "lastDetection": "FABRO-FICULLE",
       "sourceTimestamp": 1797147330000,
       "dataDate": "2026-12-13",
-      "verifiedAt": "2026-12-13T08:36:09+01:00",
+      "verifiedAt": "2026-12-13T08:41:13+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-13",
-      "verifiedAt": "2026-12-13T08:36:11+01:00",
+      "verifiedAt": "2026-12-13T08:41:15+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-13T08:36:11+01:00",
+  "generatedAt": "2026-12-13T08:41:15+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
