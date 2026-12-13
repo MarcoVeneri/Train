@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797155370000,
       "dataDate": "2026-12-13",
-      "verifiedAt": "2026-12-13T18:14:35+01:00",
+      "verifiedAt": "2026-12-13T18:19:40+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "SEGNALE DI CONFINE 2 BV AR. NORD (PARI)",
       "sourceTimestamp": 1797182040000,
       "dataDate": "2026-12-13",
-      "verifiedAt": "2026-12-13T18:14:37+01:00",
+      "verifiedAt": "2026-12-13T18:19:41+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-13T18:14:37+01:00",
+  "generatedAt": "2026-12-13T18:19:41+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
