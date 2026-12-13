@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797155370000,
       "dataDate": "2026-12-13",
-      "verifiedAt": "2026-12-13T19:05:17+01:00",
+      "verifiedAt": "2026-12-13T19:10:21+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -56,13 +56,13 @@
       "arrivalActual": "18:52",
       "platform": "5",
       "lastDetection": "RIGNANO SULL'ARNO REGGELLO",
-      "sourceTimestamp": 1797185070000,
+      "sourceTimestamp": 1797185250000,
       "dataDate": "2026-12-13",
-      "verifiedAt": "2026-12-13T19:05:18+01:00",
+      "verifiedAt": "2026-12-13T19:10:23+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-13T19:05:18+01:00",
+  "generatedAt": "2026-12-13T19:10:23+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
