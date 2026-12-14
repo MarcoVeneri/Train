@@ -26,9 +26,9 @@
       "arrivalActual": "07:29",
       "platform": "4",
       "lastDetection": "ORTE",
-      "sourceTimestamp": 1797236790000,
+      "sourceTimestamp": 1797238080000,
       "dataDate": "2026-12-14",
-      "verifiedAt": "2026-12-14T09:48:03+01:00",
+      "verifiedAt": "2026-12-14T09:53:08+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-14",
-      "verifiedAt": "2026-12-14T09:48:05+01:00",
+      "verifiedAt": "2026-12-14T09:53:09+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-14T09:48:05+01:00",
+  "generatedAt": "2026-12-14T09:53:09+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
