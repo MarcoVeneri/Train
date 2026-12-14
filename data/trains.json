@@ -26,9 +26,9 @@
       "arrivalActual": "07:29",
       "platform": "4",
       "lastDetection": "TERONTOLA CORTONA",
-      "sourceTimestamp": 1797231600000,
+      "sourceTimestamp": 1797231840000,
       "dataDate": "2026-12-14",
-      "verifiedAt": "2026-12-14T08:01:30+01:00",
+      "verifiedAt": "2026-12-14T08:06:35+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-14",
-      "verifiedAt": "2026-12-14T08:01:32+01:00",
+      "verifiedAt": "2026-12-14T08:06:36+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-14T08:01:32+01:00",
+  "generatedAt": "2026-12-14T08:06:36+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
