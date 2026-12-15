@@ -25,10 +25,10 @@
       "arrivalExpected": "07:30",
       "arrivalActual": null,
       "platform": "4",
-      "lastDetection": "SEGNALE DI CONFINE PM ROVEZZANO",
-      "sourceTimestamp": 1797313290000,
+      "lastDetection": "1°BIVIO VALDARNO NORD",
+      "sourceTimestamp": 1797313710000,
       "dataDate": "2026-12-15",
-      "verifiedAt": "2026-12-15T06:45:23+01:00",
+      "verifiedAt": "2026-12-15T06:50:27+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-15",
-      "verifiedAt": "2026-12-15T06:45:24+01:00",
+      "verifiedAt": "2026-12-15T06:50:28+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-15T06:45:24+01:00",
+  "generatedAt": "2026-12-15T06:50:28+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
