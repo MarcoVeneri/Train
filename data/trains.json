@@ -26,9 +26,9 @@
       "arrivalActual": "07:35",
       "platform": "4",
       "lastDetection": "AREZZO",
-      "sourceTimestamp": 1797316500000,
+      "sourceTimestamp": 1797316650000,
       "dataDate": "2026-12-15",
-      "verifiedAt": "2026-12-15T07:36:05+01:00",
+      "verifiedAt": "2026-12-15T07:41:09+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-15",
-      "verifiedAt": "2026-12-15T07:36:07+01:00",
+      "verifiedAt": "2026-12-15T07:41:11+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-15T07:36:07+01:00",
+  "generatedAt": "2026-12-15T07:41:11+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
