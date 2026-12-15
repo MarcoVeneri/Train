@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "CIVITA CASTELLANA-MAGLIANO",
-      "sourceTimestamp": 1797325140000,
+      "lastDetection": "STIMIGLIANO",
+      "sourceTimestamp": 1797325590000,
       "dataDate": "2026-12-15",
-      "verifiedAt": "2026-12-15T10:03:15+01:00",
+      "verifiedAt": "2026-12-15T10:08:19+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-15",
-      "verifiedAt": "2026-12-15T10:03:16+01:00",
+      "verifiedAt": "2026-12-15T10:08:21+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-15T10:03:16+01:00",
+  "generatedAt": "2026-12-15T10:08:21+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
