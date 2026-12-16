@@ -25,10 +25,10 @@
       "arrivalExpected": "07:31",
       "arrivalActual": "07:31",
       "platform": "4",
-      "lastDetection": "CHIUSI-CHIANCIANO TERME",
-      "sourceTimestamp": 1797405840000,
+      "lastDetection": "CITTA` DELLA PIEVE",
+      "sourceTimestamp": 1797406140000,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T08:27:39+01:00",
+      "verifiedAt": "2026-12-16T08:32:44+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T08:27:41+01:00",
+      "verifiedAt": "2026-12-16T08:32:46+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-16T08:27:41+01:00",
+  "generatedAt": "2026-12-16T08:32:46+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
