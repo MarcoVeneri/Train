@@ -26,9 +26,9 @@
       "arrivalActual": "07:31",
       "platform": "4",
       "lastDetection": "CAMUCIA CORTONA",
-      "sourceTimestamp": 1797403860000,
+      "sourceTimestamp": 1797404160000,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T07:52:06+01:00",
+      "verifiedAt": "2026-12-16T07:57:11+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T07:52:08+01:00",
+      "verifiedAt": "2026-12-16T07:57:13+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-16T07:52:08+01:00",
+  "generatedAt": "2026-12-16T07:57:13+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
