@@ -25,10 +25,10 @@
       "arrivalExpected": "07:31",
       "arrivalActual": "07:31",
       "platform": "4",
-      "lastDetection": "COLLEVECCHIO-POGGIO SOMMAVILLA",
-      "sourceTimestamp": 1797412050000,
+      "lastDetection": "GAVIGNANO SABINO",
+      "sourceTimestamp": 1797412350000,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T10:09:13+01:00",
+      "verifiedAt": "2026-12-16T10:14:18+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T10:09:16+01:00",
+      "verifiedAt": "2026-12-16T10:14:20+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-16T10:09:16+01:00",
+  "generatedAt": "2026-12-16T10:14:20+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
