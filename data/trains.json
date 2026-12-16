@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797414450000,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T21:53:33+01:00",
+      "verifiedAt": "2026-12-16T21:58:36+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "FIRENZE SANTA MARIA NOVELLA",
       "sourceTimestamp": 1797446220000,
       "dataDate": "2026-12-16",
-      "verifiedAt": "2026-12-16T21:53:34+01:00",
+      "verifiedAt": "2026-12-16T21:58:37+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-16T21:53:34+01:00",
+  "generatedAt": "2026-12-16T21:58:37+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
