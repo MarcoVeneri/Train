@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "CITTA` DELLA PIEVE",
-      "sourceTimestamp": 1797492540000,
+      "lastDetection": "FABRO-FICULLE",
+      "sourceTimestamp": 1797492930000,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T08:33:26+01:00",
+      "verifiedAt": "2026-12-17T08:38:30+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T08:33:28+01:00",
+      "verifiedAt": "2026-12-17T08:38:32+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-17T08:33:28+01:00",
+  "generatedAt": "2026-12-17T08:38:32+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
