@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "MONTEROTONDO-MENTANA",
-      "sourceTimestamp": 1797499620000,
+      "lastDetection": "SETTEBAGNI",
+      "sourceTimestamp": 1797500070000,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T10:30:32+01:00",
+      "verifiedAt": "2026-12-17T10:35:37+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T10:30:34+01:00",
+      "verifiedAt": "2026-12-17T10:35:39+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-17T10:30:34+01:00",
+  "generatedAt": "2026-12-17T10:35:39+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
