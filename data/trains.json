@@ -25,10 +25,10 @@
       "arrivalExpected": "07:31",
       "arrivalActual": null,
       "platform": "4",
-      "lastDetection": "SEGNALE DI CONFINE 2 BV VALDA. SUD DISP",
-      "sourceTimestamp": 1797487770000,
+      "lastDetection": "LATERINA",
+      "sourceTimestamp": 1797488160000,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T07:12:17+01:00",
+      "verifiedAt": "2026-12-17T07:17:21+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T07:12:19+01:00",
+      "verifiedAt": "2026-12-17T07:17:23+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-17T07:12:19+01:00",
+  "generatedAt": "2026-12-17T07:17:23+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
