@@ -28,15 +28,15 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797501030000,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T18:23:12+01:00",
+      "verifiedAt": "2026-12-17T18:28:16+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
       "number": "18774",
       "from": "AREZZO",
       "to": "FIGLINE VALDARNO",
-      "status": "ON_TIME",
-      "cancelled": false,
+      "status": "CANCELLED",
+      "cancelled": true,
       "started": false,
       "trainStarted": false,
       "liveAvailable": true,
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-17",
-      "verifiedAt": "2026-12-17T18:23:13+01:00",
+      "verifiedAt": "2026-12-17T18:28:18+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-17T18:23:13+01:00",
+  "generatedAt": "2026-12-17T18:28:18+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
