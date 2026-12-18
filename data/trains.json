@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797587550000,
       "dataDate": "2026-12-18",
-      "verifiedAt": "2026-12-18T19:01:09+01:00",
+      "verifiedAt": "2026-12-18T19:06:12+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -56,13 +56,13 @@
       "arrivalActual": "18:54",
       "platform": "1",
       "lastDetection": "INCISA",
-      "sourceTimestamp": 1797616770000,
+      "sourceTimestamp": 1797616920000,
       "dataDate": "2026-12-18",
-      "verifiedAt": "2026-12-18T19:01:10+01:00",
+      "verifiedAt": "2026-12-18T19:06:13+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-18T19:01:10+01:00",
+  "generatedAt": "2026-12-18T19:06:13+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
