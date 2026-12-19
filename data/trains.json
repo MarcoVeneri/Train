@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "2`BIVIO ORVIETO SUD",
-      "sourceTimestamp": 1797666720000,
+      "lastDetection": "CASTIGLIONE IN TEVERINA",
+      "sourceTimestamp": 1797667140000,
       "dataDate": "2026-12-19",
-      "verifiedAt": "2026-12-19T08:59:12+01:00",
+      "verifiedAt": "2026-12-19T09:04:15+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-19",
-      "verifiedAt": "2026-12-19T08:59:13+01:00",
+      "verifiedAt": "2026-12-19T09:04:17+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-19T08:59:13+01:00",
+  "generatedAt": "2026-12-19T09:04:17+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
