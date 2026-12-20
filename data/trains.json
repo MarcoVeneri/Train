@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797759570000,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T18:56:35+01:00",
+      "verifiedAt": "2026-12-20T19:01:38+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -55,14 +55,14 @@
       "arrivalExpected": "18:51",
       "arrivalActual": "18:51",
       "platform": "6",
-      "lastDetection": "SEGNALE DI CONFINE FIGLINE (PARI)",
-      "sourceTimestamp": 1797789180000,
+      "lastDetection": "INCISA",
+      "sourceTimestamp": 1797789450000,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T18:56:36+01:00",
+      "verifiedAt": "2026-12-20T19:01:40+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-20T18:56:36+01:00",
+  "generatedAt": "2026-12-20T19:01:40+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
