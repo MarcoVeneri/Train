@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797759570000,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T19:22:18+01:00",
+      "verifiedAt": "2026-12-20T19:27:23+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -55,14 +55,14 @@
       "arrivalExpected": "18:51",
       "arrivalActual": "18:51",
       "platform": "6",
-      "lastDetection": "COMPIOBBI",
-      "sourceTimestamp": 1797790830000,
+      "lastDetection": "PM ROVEZZANO",
+      "sourceTimestamp": 1797791130000,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T19:22:20+01:00",
+      "verifiedAt": "2026-12-20T19:27:24+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-20T19:22:20+01:00",
+  "generatedAt": "2026-12-20T19:27:24+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
