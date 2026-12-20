@@ -25,10 +25,10 @@
       "arrivalExpected": "07:34",
       "arrivalActual": "07:34",
       "platform": "4",
-      "lastDetection": "CASTIGLION DEL LAGO",
-      "sourceTimestamp": 1797750690000,
+      "lastDetection": "PM PANICALE SANFATUCCHIO",
+      "sourceTimestamp": 1797750900000,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T08:13:41+01:00",
+      "verifiedAt": "2026-12-20T08:18:45+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T08:13:42+01:00",
+      "verifiedAt": "2026-12-20T08:18:46+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-20T08:13:42+01:00",
+  "generatedAt": "2026-12-20T08:18:46+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
