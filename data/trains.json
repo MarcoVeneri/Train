@@ -25,10 +25,10 @@
       "arrivalExpected": "07:30",
       "arrivalActual": null,
       "platform": "4",
-      "lastDetection": "FIRENZE STATUTO INTERCONNESSIONE",
-      "sourceTimestamp": 1797744660000,
+      "lastDetection": "FIRENZE CAMPO MARTE",
+      "sourceTimestamp": 1797744870000,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T06:31:58+01:00",
+      "verifiedAt": "2026-12-20T06:37:02+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-20",
-      "verifiedAt": "2026-12-20T06:31:59+01:00",
+      "verifiedAt": "2026-12-20T06:37:04+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-20T06:31:59+01:00",
+  "generatedAt": "2026-12-20T06:37:04+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
