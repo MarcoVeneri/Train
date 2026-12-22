@@ -25,10 +25,10 @@
       "arrivalExpected": "07:41",
       "arrivalActual": "07:41",
       "platform": "4",
-      "lastDetection": "SEGNALE DI CONFINE 2BV AREZZO SUD (DISP)",
-      "sourceTimestamp": 1797922110000,
+      "lastDetection": "CASTIGLION FIORENTINO",
+      "sourceTimestamp": 1797922350000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T07:48:56+01:00",
+      "verifiedAt": "2026-12-22T07:54:00+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T07:48:58+01:00",
+      "verifiedAt": "2026-12-22T07:54:02+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-22T07:48:58+01:00",
+  "generatedAt": "2026-12-22T07:54:02+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
