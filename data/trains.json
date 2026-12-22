@@ -28,7 +28,7 @@
       "lastDetection": "PM PANICALE SANFATUCCHIO",
       "sourceTimestamp": 1797923850000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T08:19:22+01:00",
+      "verifiedAt": "2026-12-22T08:24:26+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T08:19:23+01:00",
+      "verifiedAt": "2026-12-22T08:24:28+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-22T08:19:23+01:00",
+  "generatedAt": "2026-12-22T08:24:28+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
