@@ -25,10 +25,10 @@
       "arrivalExpected": "07:41",
       "arrivalActual": "07:41",
       "platform": "4",
-      "lastDetection": "ORTE",
-      "sourceTimestamp": 1797929190000,
+      "lastDetection": "CIVITA CASTELLANA-MAGLIANO",
+      "sourceTimestamp": 1797929610000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T09:50:44+01:00",
+      "verifiedAt": "2026-12-22T09:55:48+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T09:50:46+01:00",
+      "verifiedAt": "2026-12-22T09:55:50+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-22T09:50:46+01:00",
+  "generatedAt": "2026-12-22T09:55:50+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
