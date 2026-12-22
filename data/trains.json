@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797933000000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T19:29:32+01:00",
+      "verifiedAt": "2026-12-22T19:34:36+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -56,13 +56,13 @@
       "arrivalActual": "18:49",
       "platform": "1",
       "lastDetection": "FIRENZE CAMPO MARTE",
-      "sourceTimestamp": 1797964050000,
+      "sourceTimestamp": 1797964350000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T19:29:33+01:00",
+      "verifiedAt": "2026-12-22T19:34:38+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-22T19:29:33+01:00",
+  "generatedAt": "2026-12-22T19:34:38+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
