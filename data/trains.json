@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1797933000000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T18:49:02+01:00",
+      "verifiedAt": "2026-12-22T18:54:06+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -53,16 +53,16 @@
       "boardingArrivalActual": null,
       "arrivalScheduled": "18:48",
       "arrivalExpected": "18:49",
-      "arrivalActual": null,
+      "arrivalActual": "18:49",
       "platform": "1",
-      "lastDetection": "S.GIOVANNI VALDARNO",
-      "sourceTimestamp": 1797961440000,
+      "lastDetection": "INCISA",
+      "sourceTimestamp": 1797962010000,
       "dataDate": "2026-12-22",
-      "verifiedAt": "2026-12-22T18:49:04+01:00",
+      "verifiedAt": "2026-12-22T18:54:07+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-22T18:49:04+01:00",
+  "generatedAt": "2026-12-22T18:54:07+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
