@@ -25,10 +25,10 @@
       "arrivalExpected": "07:33",
       "arrivalActual": "07:33",
       "platform": "4",
-      "lastDetection": "POSTO MOVIMENTO SALARIO RM SMISTAMENTO",
-      "sourceTimestamp": 1798018680000,
+      "lastDetection": "ROMA NOMENTANA LL",
+      "sourceTimestamp": 1798018860000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T10:38:54+01:00",
+      "verifiedAt": "2026-12-23T10:43:59+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T10:38:56+01:00",
+      "verifiedAt": "2026-12-23T10:44:01+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-23T10:38:56+01:00",
+  "generatedAt": "2026-12-23T10:44:01+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
