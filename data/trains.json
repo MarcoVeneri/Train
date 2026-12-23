@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1798019160000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T18:52:14+01:00",
+      "verifiedAt": "2026-12-23T18:57:20+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -53,16 +53,16 @@
       "boardingArrivalActual": null,
       "arrivalScheduled": "18:48",
       "arrivalExpected": "18:54",
-      "arrivalActual": null,
+      "arrivalActual": "18:54",
       "platform": "1",
-      "lastDetection": "S.GIOVANNI VALDARNO",
-      "sourceTimestamp": 1798048140000,
+      "lastDetection": "SEGNALE DI CONFINE FIGLINE (PARI)",
+      "sourceTimestamp": 1798048590000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T18:52:16+01:00",
+      "verifiedAt": "2026-12-23T18:57:21+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-23T18:52:16+01:00",
+  "generatedAt": "2026-12-23T18:57:21+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
