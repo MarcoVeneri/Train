@@ -25,10 +25,10 @@
       "arrivalExpected": "07:34",
       "arrivalActual": null,
       "platform": "4",
-      "lastDetection": "PONTICINO",
-      "sourceTimestamp": 1798006980000,
+      "lastDetection": "2°BIVIO AREZZO NORD",
+      "sourceTimestamp": 1798007370000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T07:25:33+01:00",
+      "verifiedAt": "2026-12-23T07:30:37+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T07:25:34+01:00",
+      "verifiedAt": "2026-12-23T07:30:39+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-23T07:25:34+01:00",
+  "generatedAt": "2026-12-23T07:30:39+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
