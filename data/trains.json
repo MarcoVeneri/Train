@@ -26,9 +26,9 @@
       "arrivalActual": "07:33",
       "platform": "4",
       "lastDetection": "CHIUSI-CHIANCIANO TERME",
-      "sourceTimestamp": 1798011150000,
+      "sourceTimestamp": 1798011540000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T08:36:41+01:00",
+      "verifiedAt": "2026-12-23T08:41:46+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T08:36:43+01:00",
+      "verifiedAt": "2026-12-23T08:41:47+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-23T08:36:43+01:00",
+  "generatedAt": "2026-12-23T08:41:47+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
