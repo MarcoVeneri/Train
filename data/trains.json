@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1798019160000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T19:17:37+01:00",
+      "verifiedAt": "2026-12-23T19:22:42+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -56,13 +56,13 @@
       "arrivalActual": "18:54",
       "platform": "1",
       "lastDetection": "PONTASSIEVE",
-      "sourceTimestamp": 1798049790000,
+      "sourceTimestamp": 1798049850000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T19:17:39+01:00",
+      "verifiedAt": "2026-12-23T19:22:44+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-23T19:17:39+01:00",
+  "generatedAt": "2026-12-23T19:22:44+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
