@@ -25,10 +25,10 @@
       "arrivalExpected": "07:33",
       "arrivalActual": "07:33",
       "platform": "4",
-      "lastDetection": "ALLERONA-CASTEL VISCARDO",
-      "sourceTimestamp": 1798012740000,
+      "lastDetection": "ORVIETO",
+      "sourceTimestamp": 1798013190000,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T09:02:03+01:00",
+      "verifiedAt": "2026-12-23T09:07:08+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-23",
-      "verifiedAt": "2026-12-23T09:02:05+01:00",
+      "verifiedAt": "2026-12-23T09:07:10+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-23T09:02:05+01:00",
+  "generatedAt": "2026-12-23T09:07:10+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
