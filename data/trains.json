@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1798105020000,
       "dataDate": "2026-12-24",
-      "verifiedAt": "2026-12-24T18:48:01+01:00",
+      "verifiedAt": "2026-12-24T18:53:04+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -55,14 +55,14 @@
       "arrivalExpected": "18:55",
       "arrivalActual": null,
       "platform": "1",
-      "lastDetection": "MONTEVARCHI TERRANUOVA",
-      "sourceTimestamp": 1798134270000,
+      "lastDetection": "S.GIOVANNI VALDARNO",
+      "sourceTimestamp": 1798134570000,
       "dataDate": "2026-12-24",
-      "verifiedAt": "2026-12-24T18:48:02+01:00",
+      "verifiedAt": "2026-12-24T18:53:05+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-24T18:48:02+01:00",
+  "generatedAt": "2026-12-24T18:53:05+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
