@@ -25,10 +25,10 @@
       "arrivalExpected": "07:30",
       "arrivalActual": "07:30",
       "platform": "4",
-      "lastDetection": "PM PANICALE SANFATUCCHIO",
-      "sourceTimestamp": 1798182870000,
+      "lastDetection": "CHIUSI-CHIANCIANO TERME",
+      "sourceTimestamp": 1798183200000,
       "dataDate": "2026-12-25",
-      "verifiedAt": "2026-12-25T08:18:06+01:00",
+      "verifiedAt": "2026-12-25T08:23:10+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-25",
-      "verifiedAt": "2026-12-25T08:18:07+01:00",
+      "verifiedAt": "2026-12-25T08:23:12+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-25T08:18:07+01:00",
+  "generatedAt": "2026-12-25T08:23:12+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
