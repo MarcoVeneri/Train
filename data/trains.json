@@ -25,10 +25,10 @@
       "arrivalExpected": "07:30",
       "arrivalActual": "07:30",
       "platform": "4",
-      "lastDetection": "TERONTOLA CORTONA",
-      "sourceTimestamp": 1798182150000,
+      "lastDetection": "CASTIGLION DEL LAGO",
+      "sourceTimestamp": 1798182660000,
       "dataDate": "2026-12-25",
-      "verifiedAt": "2026-12-25T08:07:39+01:00",
+      "verifiedAt": "2026-12-25T08:12:42+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-25",
-      "verifiedAt": "2026-12-25T08:07:40+01:00",
+      "verifiedAt": "2026-12-25T08:12:43+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-25T08:07:40+01:00",
+  "generatedAt": "2026-12-25T08:12:43+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
