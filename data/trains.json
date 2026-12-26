@@ -26,9 +26,9 @@
       "arrivalActual": "07:30",
       "platform": "4",
       "lastDetection": "CASTIGLION FIORENTINO",
-      "sourceTimestamp": 1798267440000,
+      "sourceTimestamp": 1798267560000,
       "dataDate": "2026-12-26",
-      "verifiedAt": "2026-12-26T07:44:18+01:00",
+      "verifiedAt": "2026-12-26T07:49:21+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-26",
-      "verifiedAt": "2026-12-26T07:44:19+01:00",
+      "verifiedAt": "2026-12-26T07:49:22+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-26T07:44:19+01:00",
+  "generatedAt": "2026-12-26T07:49:22+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
