@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1798278240000,
       "dataDate": "2026-12-26",
-      "verifiedAt": "2026-12-26T18:36:55+01:00",
+      "verifiedAt": "2026-12-26T18:41:59+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -55,14 +55,14 @@
       "arrivalExpected": "18:50",
       "arrivalActual": null,
       "platform": "5",
-      "lastDetection": "SEGNALE DI CONFINE 2 BV VALDA. SUD DISP",
-      "sourceTimestamp": 1798306590000,
+      "lastDetection": "MONTEVARCHI TERRANUOVA",
+      "sourceTimestamp": 1798306770000,
       "dataDate": "2026-12-26",
-      "verifiedAt": "2026-12-26T18:36:57+01:00",
+      "verifiedAt": "2026-12-26T18:42:00+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-26T18:36:57+01:00",
+  "generatedAt": "2026-12-26T18:42:00+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
