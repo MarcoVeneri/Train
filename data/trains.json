@@ -25,10 +25,10 @@
       "arrivalExpected": "07:36",
       "arrivalActual": null,
       "platform": "4",
-      "lastDetection": "FIRENZE SANTA MARIA NOVELLA",
-      "sourceTimestamp": 1798349700000,
+      "lastDetection": "FIRENZE CAMPO MARTE",
+      "sourceTimestamp": 1798350060000,
       "dataDate": "2026-12-27",
-      "verifiedAt": "2026-12-27T06:37:21+01:00",
+      "verifiedAt": "2026-12-27T06:42:25+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-27",
-      "verifiedAt": "2026-12-27T06:37:22+01:00",
+      "verifiedAt": "2026-12-27T06:42:26+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-27T06:37:22+01:00",
+  "generatedAt": "2026-12-27T06:42:26+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
