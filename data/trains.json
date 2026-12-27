@@ -28,7 +28,7 @@
       "lastDetection": "CAMUCIA CORTONA",
       "sourceTimestamp": 1798354950000,
       "dataDate": "2026-12-27",
-      "verifiedAt": "2026-12-27T08:03:31+01:00",
+      "verifiedAt": "2026-12-27T08:08:35+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-27",
-      "verifiedAt": "2026-12-27T08:03:32+01:00",
+      "verifiedAt": "2026-12-27T08:08:36+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-27T08:03:32+01:00",
+  "generatedAt": "2026-12-27T08:08:36+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
