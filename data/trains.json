@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "ROMA NOMENTANA LL",
-      "sourceTimestamp": 1798364280000,
+      "lastDetection": "ROMA TIBURTINA",
+      "sourceTimestamp": 1798364430000,
       "dataDate": "2026-12-27",
-      "verifiedAt": "2026-12-27T10:40:40+01:00",
+      "verifiedAt": "2026-12-27T10:45:44+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-27",
-      "verifiedAt": "2026-12-27T10:40:41+01:00",
+      "verifiedAt": "2026-12-27T10:45:45+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-27T10:40:41+01:00",
+  "generatedAt": "2026-12-27T10:45:45+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
