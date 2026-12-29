@@ -25,10 +25,10 @@
       "arrivalExpected": "07:36",
       "arrivalActual": "07:36",
       "platform": "4",
-      "lastDetection": "FABRO-FICULLE",
-      "sourceTimestamp": 1798530780000,
+      "lastDetection": "2`BIVIO ORVIETO NORD",
+      "sourceTimestamp": 1798531350000,
       "dataDate": "2026-12-29",
-      "verifiedAt": "2026-12-29T08:58:31+01:00",
+      "verifiedAt": "2026-12-29T09:03:34+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-29",
-      "verifiedAt": "2026-12-29T08:58:32+01:00",
+      "verifiedAt": "2026-12-29T09:03:35+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-29T08:58:32+01:00",
+  "generatedAt": "2026-12-29T09:03:35+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
