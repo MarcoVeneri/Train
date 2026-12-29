@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1798537230000,
       "dataDate": "2026-12-29",
-      "verifiedAt": "2026-12-29T18:51:03+01:00",
+      "verifiedAt": "2026-12-29T18:56:07+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -55,14 +55,14 @@
       "arrivalExpected": "18:50",
       "arrivalActual": "18:50",
       "platform": "1",
-      "lastDetection": "FIGLINE VALDARNO",
-      "sourceTimestamp": 1798566600000,
+      "lastDetection": "INCISA",
+      "sourceTimestamp": 1798566840000,
       "dataDate": "2026-12-29",
-      "verifiedAt": "2026-12-29T18:51:04+01:00",
+      "verifiedAt": "2026-12-29T18:56:08+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-29T18:51:04+01:00",
+  "generatedAt": "2026-12-29T18:56:08+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
