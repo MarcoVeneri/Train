@@ -28,7 +28,7 @@
       "lastDetection": "ROMA TIBURTINA",
       "sourceTimestamp": 1798537230000,
       "dataDate": "2026-12-29",
-      "verifiedAt": "2026-12-29T18:20:40+01:00",
+      "verifiedAt": "2026-12-29T18:25:44+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -55,14 +55,14 @@
       "arrivalExpected": "18:52",
       "arrivalActual": null,
       "platform": "1",
-      "lastDetection": "SEGNALE DI CONFINE 2 BV AR. NORD (PARI)",
-      "sourceTimestamp": 1798564470000,
+      "lastDetection": "PONTICINO",
+      "sourceTimestamp": 1798564980000,
       "dataDate": "2026-12-29",
-      "verifiedAt": "2026-12-29T18:20:41+01:00",
+      "verifiedAt": "2026-12-29T18:25:45+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-29T18:20:41+01:00",
+  "generatedAt": "2026-12-29T18:25:45+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
