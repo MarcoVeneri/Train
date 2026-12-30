@@ -25,10 +25,10 @@
       "arrivalExpected": "07:33",
       "arrivalActual": "07:33",
       "platform": "4",
-      "lastDetection": "ORTE",
-      "sourceTimestamp": 1798620090000,
+      "lastDetection": "GALLESE IN TEVERINA",
+      "sourceTimestamp": 1798620420000,
       "dataDate": "2026-12-30",
-      "verifiedAt": "2026-12-30T09:42:31+01:00",
+      "verifiedAt": "2026-12-30T09:47:35+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2026-12-30",
-      "verifiedAt": "2026-12-30T09:42:33+01:00",
+      "verifiedAt": "2026-12-30T09:47:37+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2026-12-30T09:42:33+01:00",
+  "generatedAt": "2026-12-30T09:47:37+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
