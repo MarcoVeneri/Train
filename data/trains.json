@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "2`BIVIO ORTE NORD",
-      "sourceTimestamp": 1798792290000,
+      "lastDetection": "ORTE",
+      "sourceTimestamp": 1798792500000,
       "dataDate": "2027-01-01",
-      "verifiedAt": "2027-01-01T09:32:30+01:00",
+      "verifiedAt": "2027-01-01T09:37:34+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-01",
-      "verifiedAt": "2027-01-01T09:32:32+01:00",
+      "verifiedAt": "2027-01-01T09:37:36+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-01T09:32:32+01:00",
+  "generatedAt": "2027-01-01T09:37:36+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
