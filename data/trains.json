@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "GAVIGNANO SABINO",
-      "sourceTimestamp": 1798793820000,
+      "lastDetection": "POGGIO MIRTETO",
+      "sourceTimestamp": 1798793970000,
       "dataDate": "2027-01-01",
-      "verifiedAt": "2027-01-01T09:57:50+01:00",
+      "verifiedAt": "2027-01-01T10:02:54+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-01",
-      "verifiedAt": "2027-01-01T09:57:52+01:00",
+      "verifiedAt": "2027-01-01T10:02:56+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-01T09:57:52+01:00",
+  "generatedAt": "2027-01-01T10:02:56+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
