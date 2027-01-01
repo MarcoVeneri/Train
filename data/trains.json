@@ -25,10 +25,10 @@
       "arrivalExpected": "07:35",
       "arrivalActual": "07:35",
       "platform": "4",
-      "lastDetection": "PM RIGUTINO FRASSINETO",
-      "sourceTimestamp": 1798785870000,
+      "lastDetection": "CASTIGLION FIORENTINO",
+      "sourceTimestamp": 1798786020000,
       "dataDate": "2027-01-01",
-      "verifiedAt": "2027-01-01T07:45:59+01:00",
+      "verifiedAt": "2027-01-01T07:51:03+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-01",
-      "verifiedAt": "2027-01-01T07:46:00+01:00",
+      "verifiedAt": "2027-01-01T07:51:04+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-01T07:46:00+01:00",
+  "generatedAt": "2027-01-01T07:51:04+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
