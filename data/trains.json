@@ -25,10 +25,10 @@
       "arrivalExpected": "07:36",
       "arrivalActual": "07:36",
       "platform": "4",
-      "lastDetection": "MONTEROTONDO-MENTANA",
-      "sourceTimestamp": 1798881150000,
+      "lastDetection": "FIDENE",
+      "sourceTimestamp": 1798881690000,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T10:18:26+01:00",
+      "verifiedAt": "2027-01-02T10:23:30+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T10:18:28+01:00",
+      "verifiedAt": "2027-01-02T10:23:32+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-02T10:18:28+01:00",
+  "generatedAt": "2027-01-02T10:23:32+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
