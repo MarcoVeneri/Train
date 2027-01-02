@@ -26,9 +26,9 @@
       "arrivalActual": "07:36",
       "platform": "4",
       "lastDetection": "ATTIGLIANO-BOMARZO",
-      "sourceTimestamp": 1798878120000,
+      "sourceTimestamp": 1798878210000,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T09:22:36+01:00",
+      "verifiedAt": "2027-01-02T09:27:40+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T09:22:38+01:00",
+      "verifiedAt": "2027-01-02T09:27:42+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-02T09:22:38+01:00",
+  "generatedAt": "2027-01-02T09:27:42+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
