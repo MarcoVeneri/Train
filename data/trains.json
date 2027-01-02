@@ -25,10 +25,10 @@
       "arrivalExpected": "07:36",
       "arrivalActual": "07:36",
       "platform": "4",
-      "lastDetection": "AREZZO",
-      "sourceTimestamp": 1798871940000,
+      "lastDetection": "PM RIGUTINO FRASSINETO",
+      "sourceTimestamp": 1798872360000,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T07:41:03+01:00",
+      "verifiedAt": "2027-01-02T07:46:08+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T07:41:05+01:00",
+      "verifiedAt": "2027-01-02T07:46:09+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-02T07:41:05+01:00",
+  "generatedAt": "2027-01-02T07:46:09+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
