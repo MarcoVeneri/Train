@@ -26,9 +26,9 @@
       "arrivalActual": "07:36",
       "platform": "4",
       "lastDetection": "ROMA NOMENTANA LL",
-      "sourceTimestamp": 1798881900000,
+      "sourceTimestamp": 1798882230000,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T10:28:35+01:00",
+      "verifiedAt": "2027-01-02T10:33:39+01:00",
       "source": "ViaggiaTreno"
     },
     "18774": {
@@ -58,11 +58,11 @@
       "lastDetection": "--",
       "sourceTimestamp": null,
       "dataDate": "2027-01-02",
-      "verifiedAt": "2027-01-02T10:28:37+01:00",
+      "verifiedAt": "2027-01-02T10:33:41+01:00",
       "source": "ViaggiaTreno"
     }
   },
-  "generatedAt": "2027-01-02T10:28:37+01:00",
+  "generatedAt": "2027-01-02T10:33:41+01:00",
   "liveSuccessCount": 2,
   "retainedVerifiedCount": 0,
   "monitoredTrainCount": 2,
